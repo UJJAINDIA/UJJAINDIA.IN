@@ -7,6 +7,7 @@ import { HeroScene } from "./HeroScene";
 import { Magnetic } from "./Magnetic";
 import { Split } from "./Split";
 import { Icon, type IconName } from "./Icon";
+import { ArtAI, ArtApps, ArtCloud, ArtErp } from "./SlideArt";
 
 type Slide = {
   key: string;
@@ -73,96 +74,6 @@ const slides: Slide[] = [
 ];
 
 const DURATION = 7000;
-
-function ArtAI() {
-  const nodes = [[60, 70], [60, 160], [60, 250], [180, 50], [180, 130], [180, 210], [180, 290], [300, 100], [300, 200], [400, 150]];
-  const edges: [number, number][] = [];
-  [0, 1, 2].forEach((a) => [3, 4, 5, 6].forEach((b) => edges.push([a, b])));
-  [3, 4, 5, 6].forEach((a) => [7, 8].forEach((b) => edges.push([a, b])));
-  edges.push([7, 9], [8, 9]);
-  return (
-    <div className="sart sart--ai" aria-hidden="true">
-      <div className="sart__plate">
-        <svg viewBox="0 0 460 340" className="sart__net">
-          {edges.map(([a, b], i) => (
-            <line key={i} x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} style={{ ["--d" as string]: `${(i % 7) * 0.35}s` }} />
-          ))}
-          {nodes.map(([x, y], i) => (
-            <circle key={i} cx={x} cy={y} r={i === 9 ? 16 : 9} className={i === 9 ? "is-out" : undefined} style={{ ["--d" as string]: `${i * 0.2}s` }} />
-          ))}
-        </svg>
-      </div>
-      <div className="sart__chat">
-        <p className="sart__bubble sart__bubble--in">Which invoices are overdue this week?</p>
-        <p className="sart__bubble sart__bubble--out">14 invoices, ₹6.2L in total. Reminders are drafted and ready to send.</p>
-      </div>
-      <span className="sart__cube" />
-    </div>
-  );
-}
-
-function ArtApps() {
-  return (
-    <div className="sart sart--apps" aria-hidden="true">
-      <div className="sart__browser">
-        <div className="sart__bar"><i /><i /><i /><span /></div>
-        <div className="sart__page">
-          <span className="sart__hero" />
-          <span className="sart__row"><i /><i /><i /></span>
-          <span className="sart__line" /><span className="sart__line sart__line--s" />
-        </div>
-      </div>
-      <div className="sart__phone">
-        <span className="sart__notch" />
-        <span className="sart__card sart__card--red" />
-        <span className="sart__card" />
-        <span className="sart__card" />
-        <span className="sart__tabbar"><i /><i /><i /><i /></span>
-      </div>
-      <span className="sart__ring" />
-    </div>
-  );
-}
-
-function ArtCloud() {
-  return (
-    <div className="sart sart--cloud" aria-hidden="true">
-      <div className="sart__iso">
-        {[0, 1, 2].map((i) => (
-          <div key={i} className="sart__server" style={{ ["--z" as string]: i }}>
-            <span className="sart__face sart__face--top" />
-            <span className="sart__face sart__face--front"><i /><i /><i /></span>
-            <span className="sart__face sart__face--side" />
-          </div>
-        ))}
-      </div>
-      <svg viewBox="0 0 200 120" className="sart__cloudsvg"><path d="M50 100h105a35 35 0 0 0 0-70 48 48 0 0 0-91 8 31 31 0 0 0-14 62z" /></svg>
-      <div className="sart__pipe">
-        {["Build", "Test", "Deploy"].map((s, i) => <span key={s} style={{ ["--d" as string]: `${i * 0.6}s` }}>{s}</span>)}
-      </div>
-    </div>
-  );
-}
-
-function ArtErp() {
-  const bars = [42, 64, 50, 78, 58, 90, 72];
-  return (
-    <div className="sart sart--erp" aria-hidden="true">
-      <div className="sart__dash">
-        <div className="sart__kpis">
-          <span><small>Revenue</small><b>₹48.6L</b></span>
-          <span><small>Orders</small><b>1,284</b></span>
-          <span><small>Stock alerts</small><b className="is-red">7</b></span>
-        </div>
-        <div className="sart__bars">
-          {bars.map((h, i) => <i key={i} style={{ ["--h" as string]: `${h}%`, ["--d" as string]: `${i * 70}ms` }} />)}
-        </div>
-      </div>
-      <div className="sart__donut"><svg viewBox="0 0 42 42"><circle r="15.9" cx="21" cy="21" /><circle r="15.9" cx="21" cy="21" className="is-val" /></svg><b>72%</b></div>
-      <div className="sart__list"><span /><span /><span /></div>
-    </div>
-  );
-}
 
 const arts: Record<string, () => React.ReactElement> = { ai: ArtAI, apps: ArtApps, cloud: ArtCloud, erp: ArtErp };
 
