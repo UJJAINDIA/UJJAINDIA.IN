@@ -4,6 +4,8 @@ import { PostCard } from "@/components/sections";
 import { sortedPosts, postCategories } from "@/data/posts";
 import { PageArt } from "@/components/PageArt";
 import { livePosts } from "@/lib/live";
+import { PHP_MODE } from "@/lib/php";
+import { PhpLatestPosts } from "@/components/PhpLive";
 
 export const revalidate = 300;
 
@@ -22,6 +24,7 @@ export default async function InsightsPage() {
       </PageHero>
       <section className="section" style={{ paddingTop: 24 }}>
         <div className="container">
+          {PHP_MODE && <PhpLatestPosts />}
           {live.length > 0 && (
             <div style={{ marginBottom: 56 }}>
               <h2 className="section-title" style={{ fontSize: "1.4rem", marginBottom: 20 }}>Latest</h2>

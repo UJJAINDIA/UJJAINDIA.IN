@@ -1,0 +1,104 @@
+UJJAINDIA WEBSITE - PHP + MySQL VERSION
+=======================================
+
+No npm, Node.js or Docker needed. Works on normal shared hosting
+(cPanel, Hostinger, GoDaddy, Bluehost, etc.) with PHP 8.0+ and MySQL 5.7+ / MariaDB.
+
+What is in this zip
+-------------------
+  public_html/     The complete website + admin panel. Upload everything inside it.
+    admin/         Admin panel (blog posts, portfolio, categories, images, messages)
+    api/           Small PHP files that serve blog/portfolio data and the contact form
+    config.php     Your settings (database login, install key, contact email)
+    uploads/       Images you upload in the admin panel are stored here
+  database.sql     The database tables. Import it once in phpMyAdmin. Do NOT upload it.
+  INSTALL.txt      This guide.
+
+
+STEP 1 - Create the MySQL database (cPanel > MySQL Databases)
+------------------------------------------------------------
+  1. Create a new database, for example:  ujjaindia_site
+  2. Create a new user with a strong password.
+  3. Add the user to the database and tick ALL PRIVILEGES.
+  Write down the database name, user name and password.
+  (cPanel usually adds a prefix, e.g. "cpaneluser_ujjaindia_site". Use the full name.)
+
+STEP 2 - Import the tables (cPanel > phpMyAdmin)
+------------------------------------------------
+  1. Click your new database on the left.
+  2. Open the "Import" tab, choose database.sql, click "Import" (or "Go").
+  You should see 7 tables: admins, categories, login_attempts, media, messages, posts, projects.
+
+STEP 3 - Edit config.php
+------------------------
+  Open public_html/config.php in any text editor (Notepad is fine) and fill in:
+    db_name, db_user, db_pass   from Step 1  (db_host stays "localhost" on most hosts)
+    install_key                 any secret word you choose, e.g. "Pune-Blue-7421"
+    notify_emails               where contact form enquiries are emailed
+    mail_from                   an address on your domain, e.g. no-reply@ujjaindia.in
+                                (create it in cPanel > Email Accounts so mail is delivered)
+
+STEP 4 - Upload the files (cPanel > File Manager)
+-------------------------------------------------
+  1. Open the public_html folder of your domain.
+  2. Upload everything that is INSIDE the zip's public_html folder (not the folder itself).
+     Easiest way: upload a zip of those files, then right-click > Extract.
+  3. Make sure the hidden file ".htaccess" was uploaded too
+     (File Manager > Settings > "Show hidden files").
+  4. The "uploads" folder needs permission 755 (right-click > Change Permissions).
+
+STEP 5 - Create your admin account
+----------------------------------
+  1. Open  https://ujjaindia.in/admin/setup.php
+  2. Type the install_key from config.php, your email and a password (10+ characters).
+  3. Sign in at  https://ujjaindia.in/admin/
+  The setup page locks itself as soon as one admin account exists.
+
+
+USING THE ADMIN PANEL
+---------------------
+  Blog posts   Write articles (with cover image, category and Google title/description).
+               Tick "Published" to show them on the Insights page under "Latest".
+  Portfolio    Add real client projects. Published ones appear first on the
+               Portfolio page and the homepage, above the demo case studies.
+  Categories   Add, rename or delete blog and portfolio categories.
+  Images       Upload images and copy their address to use inside articles.
+  Messages     Every contact form enquiry is saved here (and also emailed to you).
+  Account      Change your admin email or password.
+
+  Article text uses simple formatting (Markdown):
+    ## Heading      **bold**      - list item      [link text](https://...)
+  Use the Preview tab to see how it will look.
+
+
+SECURITY (already built in)
+---------------------------
+  - Passwords are stored as secure hashes (bcrypt), never as plain text.
+  - Sign-in is limited to 5 wrong attempts per 15 minutes per connection.
+  - Sessions expire after 8 hours; every form is protected against CSRF.
+  - config.php and the inc/ folder cannot be opened from a browser.
+  - Uploaded files are checked to be real images (max 4 MB) and scripts
+    can never run from the uploads folder.
+  - Contact form has spam protection and a limit of 5 enquiries per 10 minutes.
+  Once your SSL certificate is active, open public_html/.htaccess and remove
+  the # in front of the three "Rewrite" lines to always use https://.
+
+
+RESET THE ADMIN PASSWORD
+------------------------
+  In phpMyAdmin, open the "admins" table and delete the row. Then open
+  /admin/setup.php again and create the account with the install_key.
+
+
+TROUBLESHOOTING
+---------------
+  "The database connection failed"  Check db_name, db_user, db_pass in config.php
+                                    and that the user has ALL PRIVILEGES.
+  Images will not upload            Set the uploads folder permission to 755.
+  Contact emails do not arrive      Check spam. Make sure mail_from is a real
+                                    mailbox on your domain. Enquiries are always
+                                    saved in Admin > Messages, even if email fails.
+  Pages show "404"                  Make sure .htaccess was uploaded and the files
+                                    are directly inside public_html.
+  Nginx hosting (no .htaccess)      Ask your host to block /config.php, /inc/ and
+                                    PHP execution in /uploads/.

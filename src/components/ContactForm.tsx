@@ -44,7 +44,7 @@ export function ContactForm() {
     }
     setStatus("sending");
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(process.env.NEXT_PUBLIC_PHP_API === "1" ? "/api/contact.php" : "/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...Object.fromEntries(data.entries()), intent }),

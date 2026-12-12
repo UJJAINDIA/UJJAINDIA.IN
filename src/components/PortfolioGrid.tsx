@@ -6,6 +6,7 @@ import { projects, portfolioCategories } from "@/data/portfolio";
 
 export type LiveProject = { slug: string; title: string; category: string | null; summary: string; tech: string[]; cover: string | null; client: string };
 import { ProjectCover } from "./ProjectCover";
+import { PHP_MODE, phpProjectHref } from "@/lib/php";
 
 export function PortfolioGrid({ limit, live = [] }: { limit?: number; live?: LiveProject[] }) {
   const [cat, setCat] = useState<string>("All");
@@ -31,7 +32,7 @@ export function PortfolioGrid({ limit, live = [] }: { limit?: number; live?: Liv
               <h3>{p.title}</h3>
               <p>{p.summary}</p>
               {p.tech.length > 0 && <ul className="tags" aria-label="Technology stack">{p.tech.map((t) => <li key={t}>{t}</li>)}</ul>}
-              <Link href={`/portfolio/${p.slug}`} className="btn btn--ghost btn--sm">View case study<span className="sr-only">: {p.title}</span></Link>
+              <Link href={PHP_MODE ? phpProjectHref(p.slug) : `/portfolio/${p.slug}`} className="btn btn--ghost btn--sm">View case study<span className="sr-only">: {p.title}</span></Link>
             </div>
           </article>
         ))}
