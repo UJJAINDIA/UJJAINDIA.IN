@@ -14,7 +14,7 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
           <p className="section-lede">Share a few details and a senior engineer will reply within one business day.</p>
           <ul className="contact__list">
             <li><Globe size={20} aria-hidden="true" /><span><small>Website</small><a href={site.url}>{site.domain}</a></span></li>
-            <li><Phone size={20} aria-hidden="true" /><span><small>Phone</small>{site.phones.map((p, i) => <span key={p}>{i > 0 && " / "}<a href={tel(p)}>{p}</a></span>)}</span></li>
+            <li><Phone size={20} aria-hidden="true" /><span><small>Phone</small>{site.phones.map((p, i) => <span key={p}>{i > 0 && <br />}<a href={tel(p)}>{p}</a></span>)}</span></li>
             <li><Mail size={20} aria-hidden="true" /><span><small>Email</small>{site.emails.map((e, i) => <span key={e}>{i > 0 && <br />}<a href={`mailto:${e}`}>{e}</a></span>)}</span></li>
             <li><MapPin size={20} aria-hidden="true" /><span><small>Office</small><a href={site.mapLink} target="_blank" rel="noopener noreferrer">{site.address}</a></span></li>
             <li><span className="contact__co" aria-hidden="true">UJ</span><span><small>Company</small>{site.legalName}</span></li>

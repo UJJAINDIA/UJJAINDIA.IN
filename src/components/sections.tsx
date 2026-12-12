@@ -308,7 +308,7 @@ export function EngagementSection() {
   return (
     <section className="section section--mist" aria-labelledby="engage-title">
       <div className="container">
-        <SectionHead id="engage-title" title="Ways to work with us" lede="Pick the model that fits your budget and how much you want to be involved. Hover or tap a card to see what's included." />
+        <SectionHead id="engage-title" title="Ways to work with us" lede="Pick the model that fits your budget and how much you want to be involved, then see what each one includes." />
         <div className="grid grid--engage">
           {engagement.map((m) => (
             <div key={m.title} className="flip" tabIndex={0}>
