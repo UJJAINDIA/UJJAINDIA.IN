@@ -3,6 +3,7 @@ import { Sora, Manrope } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/Floating";
+import { EnquiryModal } from "@/components/EnquiryModal";
 import { Loader } from "@/components/Loader";
 import { Interactions, Cursor } from "@/components/Interactions";
 import { JsonLd } from "@/components/JsonLd";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
         <FloatingActions />
+        <EnquiryModal />
         <Interactions />
         <Cursor />
         <Pwa />

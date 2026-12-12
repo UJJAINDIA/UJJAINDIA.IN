@@ -21,16 +21,24 @@ function validate(d: FormData): Errors {
   return e;
 }
 
-export function ContactForm() {
+const intents = [
+  { v: "project", label: "Start a project" },
+  { v: "quote", label: "Get a quote" },
+  { v: "consultation", label: "Book a consultation" },
+  { v: "demo", label: "See a demo" },
+];
+
+export function ContactForm({ idPrefix = "f", initialIntent, onSent }: { idPrefix?: string; initialIntent?: string; onSent?: () => void }) {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [message, setMessage] = useState("");
   const [intent, setIntent] = useState("");
 
   useEffect(() => {
+    if (initialIntent !== undefined) { setIntent(initialIntent); return; }
     const p = new URLSearchParams(window.location.search);
-    setIntent(p.get("intent") ?? "");
-  }, []);
+    setIntent(p.get("intent") ?? "project");
+  }, [initialIntent]);
 
   async function onSubmit(ev: React.FormEvent<HTMLFormElement>) {
     ev.preventDefault();
@@ -56,6 +64,7 @@ export function ContactForm() {
       }
       setStatus("sent");
       form.reset();
+      onSent?.();
     } catch (err) {
       setStatus("error");
       setMessage(err instanceof Error ? err.message : "The enquiry couldn't be sent.");
@@ -74,36 +83,48 @@ export function ContactForm() {
 
   const field = (name: string) => ({
     name,
-    id: `f-${name}`,
+    id: `${idPrefix}-${name}`,
     "aria-invalid": errors[name] ? true : undefined,
-    "aria-describedby": errors[name] ? `e-${name}` : undefined,
+    "aria-describedby": errors[name] ? `${idPrefix}-e-${name}` : undefined,
   });
-  const err = (name: string) => errors[name] && <p className="field__error" id={`e-${name}`}>{errors[name]}</p>;
+  const err = (name: string) => errors[name] && <p className="field__error" id={`${idPrefix}-e-${name}`}>{errors[name]}</p>;
+  const lab = (name: string) => `${idPrefix}-${name}`;
 
   return (
     <form className="form glass" noValidate onSubmit={onSubmit}>
+      <fieldset className="intents">
+        <legend>I&apos;d like to</legend>
+        <div className="intents__row">
+          {intents.map((o) => (
+            <label key={o.v} className={`intent${intent === o.v ? " is-on" : ""}`}>
+              <input type="radio" name={`${idPrefix}-intent`} value={o.v} checked={intent === o.v} onChange={() => setIntent(o.v)} />
+              {o.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <div className="form__grid">
         <div className="field">
-          <label htmlFor="f-name">Full name</label>
+          <label htmlFor={lab("name")}>Full name</label>
           <input {...field("name")} autoComplete="name" required />
           {err("name")}
         </div>
         <div className="field">
-          <label htmlFor="f-email">Business email</label>
+          <label htmlFor={lab("email")}>Business email</label>
           <input {...field("email")} type="email" autoComplete="email" required />
           {err("email")}
         </div>
         <div className="field">
-          <label htmlFor="f-phone">Phone number <span className="opt">optional</span></label>
+          <label htmlFor={lab("phone")}>Phone number <span className="opt">optional</span></label>
           <input {...field("phone")} type="tel" autoComplete="tel" />
           {err("phone")}
         </div>
         <div className="field">
-          <label htmlFor="f-company">Company name <span className="opt">optional</span></label>
+          <label htmlFor={lab("company")}>Company name <span className="opt">optional</span></label>
           <input {...field("company")} autoComplete="organization" />
         </div>
         <div className="field">
-          <label htmlFor="f-service">Service required</label>
+          <label htmlFor={lab("service")}>Service required</label>
           <select {...field("service")} required defaultValue="">
             <option value="" disabled>Choose a service</option>
             {services.map((s) => <option key={s.slug} value={s.title}>{s.title}</option>)}
@@ -112,21 +133,21 @@ export function ContactForm() {
           {err("service")}
         </div>
         <div className="field">
-          <label htmlFor="f-budget">Project budget <span className="opt">optional</span></label>
+          <label htmlFor={lab("budget")}>Project budget <span className="opt">optional</span></label>
           <select {...field("budget")} defaultValue="">
             <option value="">Prefer not to say</option>
             {budgets.map((b) => <option key={b}>{b}</option>)}
           </select>
         </div>
         <div className="field field--full">
-          <label htmlFor="f-details">Project details</label>
+          <label htmlFor={lab("details")}>Project details</label>
           <textarea {...field("details")} rows={5} required placeholder="What are you trying to achieve, and by when?" />
           {err("details")}
         </div>
         {/* Honeypot for bots */}
         <div className="hp" aria-hidden="true">
-          <label htmlFor="f-website">Leave this empty</label>
-          <input id="f-website" name="website" tabIndex={-1} autoComplete="off" />
+          <label htmlFor={lab("website")}>Leave this empty</label>
+          <input id={lab("website")} name="website" tabIndex={-1} autoComplete="off" />
         </div>
       </div>
       {status === "error" && (
@@ -138,7 +159,7 @@ export function ContactForm() {
       <div className="form__foot">
         <p className="form__privacy">We use your details only to reply to this enquiry. See our <a href="/privacy-policy">privacy policy</a>.</p>
         <button type="submit" className="btn btn--red" disabled={status === "sending"}>
-          {status === "sending" ? "Sending…" : intent === "quote" ? "Request a quote" : "Send enquiry"}
+          {status === "sending" ? "Sending…" : intent === "quote" ? "Request a quote" : intent === "consultation" ? "Book a consultation" : intent === "demo" ? "Request a demo" : "Send enquiry"}
         </button>
       </div>
     </form>

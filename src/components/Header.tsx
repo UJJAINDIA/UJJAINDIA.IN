@@ -104,6 +104,11 @@ export function Header() {
   const toActive = () => moveTo(listRef.current?.querySelector<HTMLElement>("li.is-current") ?? null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const wa = whatsappLink();
+  useEffect(() => {
+    const close = () => setDrawer(false);
+    window.addEventListener("ujj:overlay-open", close);
+    return () => window.removeEventListener("ujj:overlay-open", close);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -207,7 +212,7 @@ export function Header() {
         <div className="site-header__actions">
           <Link href="/contact?intent=quote#enquiry" className="btn btn--ghost btn--sm">Get a quote</Link>
           <Magnetic>
-            <Link href="/contact#enquiry" className="btn btn--red btn--sm">Let&apos;s talk</Link>
+            <Link href="/contact#enquiry" data-enquiry="project" className="btn btn--red btn--sm">Let&apos;s talk</Link>
           </Magnetic>
           <button
             type="button"
@@ -299,7 +304,7 @@ export function Header() {
           <p>Talk to a senior engineer. We reply within one business day.</p>
           <div className="drawer__actions">
             <Link href="/contact?intent=quote#enquiry" className="btn btn--white btn--sm">Get a quote</Link>
-            <Link href="/contact#enquiry" className="btn btn--outline-light btn--sm">Let&apos;s talk</Link>
+            <Link href="/contact#enquiry" data-enquiry="project" className="btn btn--outline-light btn--sm">Let&apos;s talk</Link>
           </div>
         </div>
         <InstallButton className="install-pill drawer__install" label="Install the UJJAINDIA app" />
