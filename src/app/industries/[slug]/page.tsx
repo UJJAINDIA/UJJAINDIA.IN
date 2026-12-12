@@ -6,7 +6,7 @@ import { industries, getIndustry } from "@/data/industries";
 import { getService } from "@/data/services";
 import { PageHero, SectionHead } from "@/components/PageHero";
 import { Icon3D } from "@/components/Icon";
-import { CheckList, ServiceCard, CtaSection } from "@/components/sections";
+import { CheckList, ServiceCard } from "@/components/sections";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -46,7 +46,6 @@ export default async function IndustryPage({ params }: Props) {
           <div className="related">{svcs.map((s) => <ServiceCard key={s.slug} s={s} />)}</div>
         </div>
       </section>
-      <CtaSection />
     </>
   );
 }

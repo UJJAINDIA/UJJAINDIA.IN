@@ -43,3 +43,18 @@ export const testimonials = [
     quote: "Payroll used to take three people four days. Now it runs in an afternoon and employees check payslips on their phones." },
 ];
 export const testimonialsAreSamples = true;
+
+export const engagement: { title: string; summary: string; bestFor: string; points: string[]; icon: IconName }[] = [
+  { title: "Fixed-scope project", icon: "receipt", summary: "Agreed scope, timeline and price before work starts.",
+    bestFor: "well-defined projects such as websites, apps and MVPs",
+    points: ["Written scope and milestones", "Fixed price per milestone", "Fortnightly demos", "Warranty period after launch"] },
+  { title: "Dedicated team", icon: "users", summary: "Your own engineers, designers and QA, working as an extension of your team.",
+    bestFor: "long-running products and ongoing roadmaps",
+    points: ["Hand-picked team that stays with you", "Scale up or down monthly", "Your tools, rituals and priorities", "Transparent monthly billing"] },
+  { title: "Time & materials", icon: "clock", summary: "Flexible engagement billed for the time actually spent.",
+    bestFor: "evolving requirements, R&D and modernisation",
+    points: ["Start quickly with light planning", "Change priorities any sprint", "Detailed timesheets", "Monthly budget caps"] },
+  { title: "Support & maintenance", icon: "headset", summary: "Keep existing systems secure, up to date and improving.",
+    bestFor: "software already in production, built by us or others",
+    points: ["Agreed response times", "Security patches and updates", "Monitoring and backups", "Monthly improvement hours"] },
+];

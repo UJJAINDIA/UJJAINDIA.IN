@@ -1,16 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Unbounded, Instrument_Sans } from "next/font/google";
+import { Sora, Manrope } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/Floating";
 import { Loader } from "@/components/Loader";
+import { Interactions, Cursor } from "@/components/Interactions";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationLd } from "@/lib/seo";
 import { site } from "@/data/site";
 import "./globals.css";
 
-const display = Unbounded({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-display", display: "swap" });
-const body = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-body", display: "swap" });
+const display = Sora({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-display", display: "swap" });
+const body = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -35,6 +36,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
         <FloatingActions />
+        <Interactions />
+        <Cursor />
       </body>
     </html>
   );

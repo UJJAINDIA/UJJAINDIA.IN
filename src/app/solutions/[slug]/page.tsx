@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 import { solutions, getSolution } from "@/data/solutions";
 import { PageHero, SectionHead } from "@/components/PageHero";
 import { Icon3D } from "@/components/Icon";
-import { CheckList, CtaSection } from "@/components/sections";
+import { CheckList } from "@/components/sections";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -47,7 +47,6 @@ export default async function SolutionPage({ params }: Props) {
           <ul className="chips">{others.map((o) => <li key={o.slug}><Link href={`/solutions/${o.slug}`}>{o.title}</Link></li>)}</ul>
         </div>
       </section>
-      <CtaSection />
     </>
   );
 }

@@ -8,7 +8,7 @@ import { industries } from "@/data/industries";
 import { PageHero, SectionHead } from "@/components/PageHero";
 import { Icon3D } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
-import { CheckList, ServiceCard, CtaSection } from "@/components/sections";
+import { CheckList, ServiceCard } from "@/components/sections";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -61,7 +61,6 @@ export default async function ServicePage({ params }: Props) {
           </div>
         </section>
       )}
-      <CtaSection />
     </>
   );
 }

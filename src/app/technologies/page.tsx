@@ -1,7 +1,7 @@
 import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { TechLogo } from "@/components/TechLogo";
-import { CtaSection, CheckList } from "@/components/sections";
+import { CheckList } from "@/components/sections";
 import { techGroups } from "@/data/technologies";
 
 export const metadata = pageMeta({ title: "Technologies", path: "/technologies", description: "The frontend, backend, database, cloud, AI, mobile and DevOps technologies UJJAINDIA uses to build reliable software." });
@@ -29,7 +29,6 @@ export default function TechPage() {
           ))}
         </div>
       </section>
-      <CtaSection />
     </>
   );
 }

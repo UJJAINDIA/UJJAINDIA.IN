@@ -81,10 +81,27 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [expanded, setExpanded] = useState<MegaKey | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const [ind, setInd] = useState<{ x: number; w: number; on: boolean }>({ x: 0, w: 0, on: false });
+  const progressRef = useRef<HTMLSpanElement>(null);
+
+  const moveTo = (el: HTMLElement | null) => {
+    const bar = barRef.current;
+    if (!el || !bar) return setInd((v) => ({ ...v, on: false }));
+    const a = el.getBoundingClientRect();
+    const b = bar.getBoundingClientRect();
+    setInd({ x: a.left - b.left, w: a.width, on: true });
+  };
+  const toActive = () => moveTo(listRef.current?.querySelector<HTMLElement>("li.is-current") ?? null);
   const drawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -93,6 +110,13 @@ export function Header() {
   useEffect(() => {
     setOpen(null);
     setDrawer(false);
+    const t = setTimeout(toActive, 50);
+    window.addEventListener("resize", toActive);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("resize", toActive);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
   useEffect(() => {
@@ -121,13 +145,15 @@ export function Header() {
     <>
     <header className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " has-mega" : ""}`}>
       <a href="#main" className="skip-link">Skip to content</a>
-      <div className="site-header__bar container">
+      <div className="site-header__shell container">
+      <div className="site-header__bar" ref={barRef}>
+        <span className={`nav-indicator${ind.on ? " is-on" : ""}`} aria-hidden="true" style={{ transform: `translateX(${ind.x}px)`, width: ind.w }} />
         <Logo />
         <nav aria-label="Main" className="primary-nav">
-          <ul>
+          <ul ref={listRef} onMouseLeave={toActive}>
             {nav.map((item) =>
               item.mega ? (
-                <li key={item.href} onMouseEnter={() => enter(item.mega!)} onMouseLeave={leave}>
+                <li key={item.href} className={isActive(item.href) ? "is-current" : undefined} onMouseEnter={(e) => { enter(item.mega!); moveTo(e.currentTarget); }} onMouseLeave={leave}>
                   <div className="primary-nav__split">
                     <Link href={item.href} className={isActive(item.href) ? "is-active" : undefined}>{item.label}</Link>
                     <button
@@ -146,13 +172,19 @@ export function Header() {
                     className={`mega${open === item.mega ? " is-open" : ""}`}
                     hidden={open !== item.mega}
                   >
-                    <div className="container">
+                    <div className="mega__layout">
                       <MegaPanel kind={item.mega} onNavigate={() => setOpen(null)} />
+                      <aside className="mega__feature">
+                        <span className="mega__orb" aria-hidden="true"><i /><i /><i /></span>
+                        <strong>Not sure where to start?</strong>
+                        <p>Tell us the problem. A senior engineer will suggest the right approach within one business day.</p>
+                        <Link href="/contact?intent=project#enquiry" className="btn btn--white btn--sm" onClick={() => setOpen(null)}>Start a project</Link>
+                      </aside>
                     </div>
                   </div>
                 </li>
               ) : (
-                <li key={item.href}>
+                <li key={item.href} className={isActive(item.href) ? "is-current" : undefined} onMouseEnter={(e) => moveTo(e.currentTarget)}>
                   <Link href={item.href} className={isActive(item.href) ? "is-active" : undefined}>{item.label}</Link>
                 </li>
               ),
@@ -175,6 +207,8 @@ export function Header() {
             <Menu size={22} aria-hidden="true" />
           </button>
         </div>
+        <span className="site-header__progress" aria-hidden="true"><span ref={progressRef} /></span>
+      </div>
       </div>
     </header>
 

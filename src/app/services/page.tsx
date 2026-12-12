@@ -1,6 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 import { PageHero, SectionHead } from "@/components/PageHero";
-import { ServiceCard, CtaSection } from "@/components/sections";
+import { ServiceCard } from "@/components/sections";
 import { services, serviceGroups } from "@/data/services";
 
 export const metadata = pageMeta({ title: "Software development services", path: "/services", description: "Custom software, web and mobile apps, AI, cloud, ERP, CRM, automation, cybersecurity and digital transformation services from UJJAINDIA." });
@@ -19,7 +19,6 @@ export default function ServicesPage() {
           </div>
         </section>
       ))}
-      <CtaSection />
     </>
   );
 }

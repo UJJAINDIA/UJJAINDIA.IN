@@ -2,7 +2,6 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { Icon, type IconName } from "@/components/Icon";
-import { CtaSection } from "@/components/sections";
 
 export const metadata = pageMeta({ title: "Our team", path: "/team", description: "Meet the disciplines behind UJJAINDIA: engineering, design, cloud, AI, quality and delivery." });
 
@@ -33,7 +32,6 @@ export default function TeamPage() {
           <Link href="/careers" className="btn btn--ghost">Join the team</Link>
         </div>
       </section>
-      <CtaSection />
     </>
   );
 }

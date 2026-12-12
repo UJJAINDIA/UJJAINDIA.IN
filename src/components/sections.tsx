@@ -13,6 +13,9 @@ import { Counter } from "./Counter";
 import { Reveal } from "./Reveal";
 import { SectionHead } from "./PageHero";
 import { Magnetic } from "./Magnetic";
+import { Split } from "./Split";
+import { engagement } from "@/data/company";
+import { Code, Cloud, Brain, Shield, Smartphone, Database } from "lucide-react";
 
 export function Stats() {
   return (
@@ -45,7 +48,7 @@ export function AboutSection({ full = false }: { full?: boolean }) {
           </div>
         </div>
         <div>
-          <h2 id="about-title" className="section-title">{about.heading}</h2>
+          <Split as="h2" id="about-title" className="section-title" text={about.heading} />
           <p className="section-lede">{about.intro}</p>
           <div className="about__blocks">
             {about.blocks.map((b) => (
@@ -181,8 +184,9 @@ export function WhySection() {
     <section className="section" aria-labelledby="why-title">
       <div className="container why">
         <div className="why__intro">
-          <h2 id="why-title" className="section-title">Why choose UJJAINDIA</h2>
+          <Split as="h2" id="why-title" className="section-title" text="Why choose UJJAINDIA" />
           <p className="section-lede">What you can expect from us on every engagement, in writing.</p>
+          <TechCube />
         </div>
         <ul className="why__list">
           {reasons.map((r) => (
@@ -233,7 +237,7 @@ export function CtaSection() {
     <section className="cta" aria-labelledby="cta-title">
       <div className="container cta__inner">
         <div className="cta__copy">
-          <h2 id="cta-title">Have an Idea? Let&apos;s Build Something Extraordinary.</h2>
+          <Split as="h2" id="cta-title" text="Have an Idea? Let's Build Something Extraordinary." />
           <p>Partner with UJJAINDIA to turn your business vision into powerful digital solutions.</p>
           <div className="btn-row">
             <Magnetic><Link href="/contact?intent=project#enquiry" className="btn btn--white">Start a project</Link></Magnetic>
@@ -255,5 +259,73 @@ export function CheckList({ items }: { items: string[] }) {
     <ul className="checklist">
       {items.map((t) => <li key={t}><Check size={18} aria-hidden="true" /><span>{t}</span></li>)}
     </ul>
+  );
+}
+
+export function TechMarquee() {
+  const items = techGroups.flatMap((g) => g.items).filter((t, i, a) => a.findIndex((x) => x.name === t.name) === i);
+  const row = (hidden: boolean) => (
+    <ul className="marquee__row" aria-hidden={hidden || undefined}>
+      {items.map((t) => (
+        <li key={t.name}><TechLogo tech={t} size={26} /><span>{t.name}</span></li>
+      ))}
+    </ul>
+  );
+  return (
+    <section className="marquee" aria-label="Technologies we work with">
+      <div className="marquee__track">{row(false)}{row(true)}</div>
+    </section>
+  );
+}
+
+const cubeFaces = [
+  { k: "f", Icon: Code, label: "Code" },
+  { k: "b", Icon: Cloud, label: "Cloud" },
+  { k: "l", Icon: Brain, label: "AI" },
+  { k: "r", Icon: Shield, label: "Security" },
+  { k: "t", Icon: Smartphone, label: "Mobile" },
+  { k: "d", Icon: Database, label: "Data" },
+];
+
+export function TechCube() {
+  return (
+    <div className="tcube" aria-hidden="true">
+      <div className="tcube__spin">
+        {cubeFaces.map(({ k, Icon, label }) => (
+          <span key={k} className={`tcube__f tcube__f--${k}`}><Icon size={34} strokeWidth={1.5} /><b>{label}</b></span>
+        ))}
+      </div>
+      <span className="tcube__shadow" />
+    </div>
+  );
+}
+
+export function EngagementSection() {
+  return (
+    <section className="section section--mist" aria-labelledby="engage-title">
+      <div className="container">
+        <SectionHead id="engage-title" title="Ways to work with us" lede="Pick the model that fits your budget and how much you want to be involved. Hover or tap a card to see what's included." />
+        <div className="grid grid--engage">
+          {engagement.map((m) => (
+            <div key={m.title} className="flip" tabIndex={0}>
+              <div className="flip__inner">
+                <div className="flip__face flip__front">
+                  <Icon3D name={m.icon} size="lg" />
+                  <h3>{m.title}</h3>
+                  <p>{m.summary}</p>
+                  <span className="flip__hint">See what&apos;s included</span>
+                </div>
+                <div className="flip__face flip__back">
+                  <h3>{m.title}</h3>
+                  <p className="flip__best">Best for: {m.bestFor}</p>
+                  <ul>{m.points.map((pt) => <li key={pt}><Check size={16} aria-hidden="true" />{pt}</li>)}</ul>
+                  <Link href="/contact?intent=quote#enquiry" className="btn btn--white btn--sm">Discuss this model</Link>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

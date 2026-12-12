@@ -5,9 +5,10 @@ import { PortfolioGrid } from "@/components/PortfolioGrid";
 import { Testimonials } from "@/components/Testimonials";
 import { ContactSection } from "@/components/ContactSection";
 import { SectionHead } from "@/components/PageHero";
+import { Split } from "@/components/Split";
 import {
   Stats, AboutSection, ServicesSection, IndustriesSection, TechSection, SolutionsSection,
-  ProcessSection, WhySection, InsightsSection, CtaSection,
+  ProcessSection, WhySection, InsightsSection, CtaSection, TechMarquee, EngagementSection,
 } from "@/components/sections";
 
 export default function Home() {
@@ -17,7 +18,7 @@ export default function Home() {
         <div className="container hero__grid">
           <div className="hero__copy">
             <p className="hero__tag">Engineering Tomorrow. Building Digital Excellence.</p>
-            <h1 id="hero-title" className="hero__title">Transforming Ideas Into Powerful Digital Solutions.</h1>
+            <Split as="h1" id="hero-title" className="hero__title" text="Transforming Ideas Into Powerful Digital Solutions." />
             <p className="hero__lede">
               We engineer intelligent software, scalable digital platforms and next-generation technology solutions that help businesses innovate, automate and grow.
             </p>
@@ -35,6 +36,7 @@ export default function Home() {
 
       <div id="overview" />
       <Stats />
+      <TechMarquee />
       <AboutSection />
       <ServicesSection limit={9} />
       <IndustriesSection />
@@ -50,6 +52,7 @@ export default function Home() {
       </section>
 
       <WhySection />
+      <EngagementSection />
       <Testimonials />
       <InsightsSection />
       <CtaSection />

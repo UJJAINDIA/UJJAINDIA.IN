@@ -30,6 +30,10 @@ export function HeroScene() {
       ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
     };
     const onLeave = () => { tx = 0; ty = 0; };
+    const onScroll = () => {
+      const sy = Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
+      el.style.setProperty("--sy", sy.toFixed(3));
+    };
 
     // Particles
     const ctx = cv.getContext("2d");
@@ -84,6 +88,8 @@ export function HeroScene() {
     if (reduce) {
       draw();
     } else {
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
       if (fine) {
         window.addEventListener("pointermove", onMove, { passive: true });
         el.addEventListener("pointerleave", onLeave);
@@ -97,6 +103,7 @@ export function HeroScene() {
       ro.disconnect();
       io.disconnect();
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", onScroll);
       el.removeEventListener("pointerleave", onLeave);
     };
   }, []);

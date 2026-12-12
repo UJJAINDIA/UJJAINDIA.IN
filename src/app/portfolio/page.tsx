@@ -1,7 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { PortfolioGrid } from "@/components/PortfolioGrid";
-import { CtaSection } from "@/components/sections";
 
 export const metadata = pageMeta({ title: "Portfolio and case studies", path: "/portfolio", description: "Examples of the web, mobile, enterprise, SaaS, AI and e-commerce products UJJAINDIA designs and builds." });
 
@@ -12,7 +11,6 @@ export default function PortfolioPage() {
       <section className="section" style={{ paddingTop: 24 }}>
         <div className="container"><PortfolioGrid /></div>
       </section>
-      <CtaSection />
     </>
   );
 }

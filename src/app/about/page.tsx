@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
-import { AboutSection, ProcessSection, WhySection, Stats, CtaSection } from "@/components/sections";
+import { AboutSection, ProcessSection, WhySection, Stats, EngagementSection, TechMarquee } from "@/components/sections";
 
 export const metadata = pageMeta({ title: "About us", path: "/about", description: "UJJAINDIA is a software development and technology solutions company building intelligent, scalable and future-ready digital products." });
 
@@ -12,10 +12,11 @@ export default function AboutPage() {
         <div className="btn-row"><Link href="/team" className="btn btn--ghost">Meet the team</Link><Link href="/careers" className="btn btn--ghost">Careers</Link></div>
       </PageHero>
       <Stats />
+      <TechMarquee />
       <AboutSection full />
       <WhySection />
+      <EngagementSection />
       <ProcessSection />
-      <CtaSection />
     </>
   );
 }

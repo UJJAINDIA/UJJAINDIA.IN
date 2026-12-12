@@ -5,7 +5,7 @@ import { site } from "@/data/site";
 import { posts, getPost, sortedPosts } from "@/data/posts";
 import { PageHero, SectionHead } from "@/components/PageHero";
 import { JsonLd } from "@/components/JsonLd";
-import { PostCard, CtaSection } from "@/components/sections";
+import { PostCard } from "@/components/sections";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -46,7 +46,6 @@ export default async function PostPage({ params }: Props) {
           <div className="grid grid--posts">{more.map((m) => <PostCard key={m.slug} p={m} />)}</div>
         </div>
       </section>
-      <CtaSection />
     </>
   );
 }

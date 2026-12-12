@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 import { projects, getProject } from "@/data/portfolio";
 import { PageHero } from "@/components/PageHero";
 import { ProjectCover } from "@/components/ProjectCover";
-import { CheckList, CtaSection } from "@/components/sections";
+import { CheckList } from "@/components/sections";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -51,7 +51,6 @@ export default async function ProjectPage({ params }: Props) {
           </aside>
         </div>
       </section>
-      <CtaSection />
     </>
   );
 }
