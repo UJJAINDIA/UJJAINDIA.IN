@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "tsc --noEmit",
-    "admin:hash": "node scripts/hash-password.mjs"
+    "admin:hash": "node scripts/hash-password.mjs",
+    "setup": "node scripts/setup.mjs",
+    "db:init": "node scripts/db-init.mjs"
   },
   "engines": {
     "node": ">=20.9"

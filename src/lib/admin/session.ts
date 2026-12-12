@@ -24,7 +24,7 @@ export async function createSession(email: string) {
     .sign(key);
   (await cookies()).set(SESSION_COOKIE, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: process.env.NODE_ENV === "production" && process.env.ADMIN_ALLOW_HTTP !== "true",
     sameSite: "strict",
     path: "/",
     maxAge: MAX_AGE,
