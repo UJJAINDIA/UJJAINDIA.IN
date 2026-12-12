@@ -3,7 +3,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { stats, statsAreVerified, site, tel } from "@/data/site";
 import { faqs } from "@/data/faqs";
 import { FaqList } from "./FaqList";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { about, process, reasons } from "@/data/company";
 import { services } from "@/data/services";
 import { industries } from "@/data/industries";
@@ -381,17 +381,12 @@ export function OfficeBand() {
   return (
     <section className="office" aria-labelledby="office-title">
       <div className="container office__inner">
-        <div className="office__art" aria-hidden="true">
-          <div className="office__map">
-            {Array.from({ length: 6 }, (_, i) => <i key={i} className="office__road" style={{ ["--i" as string]: i }} />)}
-            <span className="office__pin"><MapPin size={26} /></span>
-            <span className="office__pulse" />
-          </div>
-        </div>
         <div className="office__copy">
           <p className="office__eyebrow">Our office</p>
           <h2 id="office-title">Visit us in Pune</h2>
           <address>{site.address}</address>
+        </div>
+        <div className="office__contact">
           <ul className="office__lines">
             {site.phones.map((p) => <li key={p}><Phone size={16} aria-hidden="true" /><a href={tel(p)}>{p}</a></li>)}
             {site.emails.map((e) => <li key={e}><Mail size={16} aria-hidden="true" /><a href={`mailto:${e}`}>{e}</a></li>)}

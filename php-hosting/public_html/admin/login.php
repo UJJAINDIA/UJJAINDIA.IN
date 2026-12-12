@@ -25,8 +25,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } catch (Throwable $ex) { error_log('[login] ' . $ex->getMessage()); $error = 'The database is not reachable. Check config.php.'; }
 }
 head('Sign in', '', false); ?>
+<div class="auth-split">
+<section class="auth-hero" aria-hidden="true">
+  <img src="/brand/logo-light.png" alt="" height="40">
+  <div class="auth-hero__art"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="ring"></span></div>
+  <p class="auth-hero__title">Manage your website content in one place.</p>
+  <p class="auth-hero__sub">Blog posts, portfolio projects, images and enquiries from your visitors.</p>
+</section>
 <div class="auth card">
-<img src="/brand/logo.png" alt="UJJAINDIA" height="40">
 <h1>Sign in to the admin panel</h1>
 <?php if (!empty($_SESSION['flash'])): ?><p class="flash"><?= e($_SESSION['flash']) ?></p><?php unset($_SESSION['flash']); endif ?>
 <?php if ($error): ?><p class="error" role="alert"><?= e($error) ?></p><?php endif ?>
@@ -34,5 +40,5 @@ head('Sign in', '', false); ?>
 <label>Email<input type="email" name="email" required autofocus value="<?= e($_POST['email'] ?? '') ?>" autocomplete="username"></label>
 <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
 <button class="btn">Sign in</button></form>
-<p class="hint">First time here? Go to <a href="/admin/setup.php">setup</a>.</p></div>
+<p class="hint">First time here? Go to <a href="/admin/setup.php">setup</a>.</p></div></div>
 <?php foot();

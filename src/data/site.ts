@@ -17,9 +17,6 @@ export const site = {
   phones: ["+91 76792 52698", "+91 87686 11666"],
   address: env(process.env.NEXT_PUBLIC_ADDRESS) ?? "3rd Floor, Sungrace, Survey No. 19, Rohit Nagar, Bavdhan, Pune, Maharashtra 411021, India",
   addressParts: { street: "3rd Floor, Sungrace, Survey No. 19, Rohit Nagar, Bavdhan", city: "Pune", region: "Maharashtra", postalCode: "411021", country: "IN" },
-  mapEmbedUrl:
-    env(process.env.NEXT_PUBLIC_MAP_EMBED_URL) ??
-    "https://www.google.com/maps?q=" + encodeURIComponent("Sungrace, Rohit Nagar, Bavdhan, Pune, Maharashtra 411021") + "&output=embed",
   mapLink: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Sungrace, Rohit Nagar, Bavdhan, Pune 411021"),
   social: [
     { name: "LinkedIn", href: env(process.env.NEXT_PUBLIC_LINKEDIN_URL) },

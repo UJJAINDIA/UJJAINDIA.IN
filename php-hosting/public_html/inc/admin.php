@@ -44,25 +44,63 @@ function unique_slug(string $table, string $slug, int $id = 0): string {
     return $slug;
 }
 
+/** Inline icons (Lucide, ISC licence) so the admin needs no external files. */
+function icon(string $n, int $size = 18): string {
+    $p = [
+        'index' => '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+        'posts' => '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 13h4M10 17h6M8 9h2"/>',
+        'projects' => '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+        'categories' => '<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4Z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+        'media' => '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+        'messages' => '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+        'account' => '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+        'logout' => '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
+        'external' => '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+        'menu' => '<path d="M4 6h16M4 12h16M4 18h16"/>',
+        'plus' => '<path d="M5 12h14M12 5v14"/>',
+    ][$n] ?? '';
+    return '<svg class="i" width="' . $size . '" height="' . $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $p . '</svg>';
+}
+
 function head(string $title, string $active = '', bool $nav = true): void {
     $flash = $_SESSION['flash'] ?? ''; unset($_SESSION['flash']);
-    $unread = 0;
-    if ($nav) { try { $unread = (int)q('SELECT COUNT(*) FROM messages WHERE is_read = 0')->fetchColumn(); } catch (Throwable $e) {} }
-    $items = ['index' => 'Dashboard', 'posts' => 'Blog posts', 'projects' => 'Portfolio', 'categories' => 'Categories', 'media' => 'Images', 'messages' => 'Messages', 'account' => 'Account'];
-    ?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title><?= e($title) ?> | UJJAINDIA Admin</title><link rel="icon" href="/icon.png"><link rel="stylesheet" href="/admin/assets/admin.css"></head>
+    $unread = 0; $email = '';
+    if ($nav) {
+        try {
+            $unread = (int)q('SELECT COUNT(*) FROM messages WHERE is_read = 0')->fetchColumn();
+            $email = (string)q('SELECT email FROM admins WHERE id = ?', [admin_id() ?? 0])->fetchColumn();
+        } catch (Throwable $e) {}
+    }
+    $groups = ['Overview' => ['index' => 'Dashboard'], 'Content' => ['posts' => 'Blog posts', 'projects' => 'Portfolio', 'categories' => 'Categories', 'media' => 'Images'], 'Inbox' => ['messages' => 'Messages'], 'Settings' => ['account' => 'Account']];
+    $h = (int)date('G'); $greet = $h < 12 ? 'Good morning' : ($h < 17 ? 'Good afternoon' : 'Good evening');
+    ?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0f1013">
+<title><?= e($title) ?> | UJJAINDIA Admin</title><link rel="icon" href="/icon.png"><link rel="stylesheet" href="/admin/assets/admin.css?v=2"></head>
 <body class="<?= $nav ? 'has-nav' : 'bare' ?>">
 <?php if ($nav): ?>
-<header class="top"><a class="brand" href="/admin/"><img src="/brand/logo.png" alt="UJJAINDIA" height="34"></a>
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="side">Menu</button>
-<a class="view-site" href="/" target="_blank" rel="noopener">View website</a></header>
-<nav id="side" class="side" aria-label="Admin"><ul>
-<?php foreach ($items as $k => $label): ?><li><a href="/admin/<?= $k === 'index' ? '' : "$k.php" ?>"<?= $active === $k ? ' aria-current="page"' : '' ?>><?= e($label) ?><?php if ($k === 'messages' && $unread): ?> <span class="badge"><?= $unread ?></span><?php endif ?></a></li><?php endforeach ?>
-</ul><form method="post" action="/admin/logout.php"><?= csrf_field() ?><button class="link">Sign out</button></form></nav>
+<aside id="side" class="side" aria-label="Admin">
+  <a class="side__brand" href="/admin/"><img src="/brand/logo-light.png" alt="UJJAINDIA" height="34"></a>
+  <nav>
+  <?php foreach ($groups as $g => $items): ?>
+    <p class="side__group"><?= e($g) ?></p>
+    <ul><?php foreach ($items as $k => $label): ?><li><a href="/admin/<?= $k === 'index' ? '' : "$k.php" ?>"<?= $active === $k ? ' aria-current="page"' : '' ?>><?= icon($k) ?><span><?= e($label) ?></span><?php if ($k === 'messages' && $unread): ?><b class="badge"><?= $unread ?></b><?php endif ?></a></li><?php endforeach ?></ul>
+  <?php endforeach ?>
+  </nav>
+  <div class="side__foot">
+    <a class="side__site" href="/" target="_blank" rel="noopener"><?= icon('external', 16) ?> View website</a>
+    <form method="post" action="/admin/logout.php"><?= csrf_field() ?><button class="side__out"><?= icon('logout', 16) ?> Sign out</button></form>
+  </div>
+</aside>
+<div class="scrim" data-scrim></div>
+<header class="top">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="side" aria-label="Open menu"><?= icon('menu', 20) ?></button>
+  <div class="top__hello"><small><?= e($greet) ?></small><span><?= e($title) ?></span></div>
+  <a class="top__new" href="/admin/post-edit.php"><?= icon('plus', 16) ?><span>New post</span></a>
+  <a class="top__me" href="/admin/account.php" title="<?= e($email) ?>"><?= e(strtoupper(substr($email ?: 'A', 0, 1))) ?></a>
+</header>
 <?php endif ?>
 <main class="main"><?php if ($flash): ?><p class="flash" role="status"><?= e($flash) ?></p><?php endif;
 }
-function foot(): void { echo '</main><script src="/admin/assets/admin.js"></script></body></html>'; }
+function foot(): void { echo '</main><script src="/admin/assets/admin.js?v=2"></script></body></html>'; }
 
 /** Upload/remove cover for a form; returns the cover id to store. */
 function cover_from_form(?int $current): ?int {

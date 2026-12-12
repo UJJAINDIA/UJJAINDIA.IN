@@ -23,16 +23,6 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
             {wa && <a href={wa} className="btn btn--wa" target="_blank" rel="noopener noreferrer"><WhatsAppGlyph /> Chat on WhatsApp</a>}
             <a href={tel(site.phones[0])} className="btn btn--ghost"><Phone size={18} aria-hidden="true" /> Call {site.phones[0]}</a>
           </div>
-          <div className="map">
-            {site.mapEmbedUrl ? (
-              <iframe src={site.mapEmbedUrl} title={`${site.legalName} location on Google Maps`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
-            ) : (
-              <div className="map__placeholder" role="img" aria-label="Map unavailable">
-                <MapPin size={28} aria-hidden="true" />
-                <p>Office map will appear here once the address is published.</p>
-              </div>
-            )}
-          </div>
         </div>
         <ContactForm />
       </div>

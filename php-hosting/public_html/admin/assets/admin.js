@@ -6,11 +6,13 @@
   });
 
   // Mobile menu
-  var btn = document.querySelector('.menu-btn'), side = document.getElementById('side');
-  if (btn && side) btn.addEventListener('click', function () {
-    var open = btn.getAttribute('aria-expanded') !== 'true';
-    btn.setAttribute('aria-expanded', String(open)); side.classList.toggle('open', open);
-  });
+  var btn = document.querySelector('.menu-btn'), side = document.getElementById('side'), scrim = document.querySelector('[data-scrim]');
+  function setMenu(open) { btn.setAttribute('aria-expanded', String(open)); side.classList.toggle('open', open); document.body.classList.toggle('menu-open', open); }
+  if (btn && side) {
+    btn.addEventListener('click', function () { setMenu(btn.getAttribute('aria-expanded') !== 'true'); });
+    if (scrim) scrim.addEventListener('click', function () { setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  }
 
   // Slug preview
   var src = document.querySelector('[data-slug-source]'), slug = document.querySelector('[data-slug]'), prev = document.querySelector('[data-slug-preview]');
