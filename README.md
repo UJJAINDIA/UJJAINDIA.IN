@@ -1,5 +1,20 @@
 # UJJAINDIA website
 
+## Upload to cPanel / shared hosting (no npm needed)
+
+The ready-to-upload website is in **`release/ujjaindia-website-php-mysql.zip`**: the full site as plain HTML, plus the PHP admin panel (`/admin`), a MySQL `database.sql` and `config.php`. Download it, then follow `INSTALL.txt` inside it:
+
+1. Create a MySQL database and user in cPanel, then import `database.sql` with phpMyAdmin.
+2. Upload the contents of `public_html/` to your hosting `public_html` folder.
+3. Edit `config.php` with your database name, user and password, and choose an `install_key`.
+4. Open `https://your-domain/admin/setup.php` once to create the admin account.
+
+Never commit your filled-in `config.php` or any `.env` file: this repository only holds templates.
+
+The rest of this page is for developers who change the source code. To rebuild the zip after changes, run `bash scripts/build-php-hosting.sh` (needs Node 20.9+); the PHP admin source is in `php-hosting/`.
+
+---
+
 Company website for UJJAINDIA (ujjaindia.in). Built with Next.js 16 (App Router), React 19 and TypeScript. No CSS framework: the design system lives in `src/app/globals.css`.
 
 ## Run it
