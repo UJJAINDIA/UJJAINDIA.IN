@@ -69,6 +69,19 @@ USING THE ADMIN PANEL
                themes New Year, Holi and Black Friday. You can also switch on an
                announcement banner (greeting or offer) with a button link.
                The website shows the change straight away.
+  Visiting cards  Make a digital visiting card for each team member: name, job
+               title, photo, mobile, WhatsApp, email, website, address, short
+               "about" text and social links, with 8 card themes (Classic Red,
+               Midnight, Black Gold, Ocean Blue, Emerald, Rose, Minimal, Aurora).
+               Each card gets its own page, for example
+                 https://ujjaindia.in/card/rahul-sharma/
+               with a 3D card that flips to a QR code, Call, WhatsApp and Email
+               buttons, "Save contact" (adds the person to the phone's
+               contacts) and "Share card". In the admin you can copy the link,
+               download the QR code as a PNG for printing, duplicate, hide or
+               delete a card, and see how many people viewed and saved it.
+               If /card/name/ links show 404, your host has URL rewriting off:
+               use /card/?u=name instead, or ask the host to enable mod_rewrite.
   Account      Change your admin email or password.
 
   Article text uses simple formatting (Markdown):
@@ -114,4 +127,5 @@ UPDATING FROM AN EARLIER VERSION
   Upload the new public_html files over the old ones, but keep your own
   config.php and the uploads/ folder. No database changes are needed: the
   settings table for themes is created automatically the first time you
-  open Admin > Appearance.
+  open Admin > Appearance, and the cards table the first time you open
+  Admin > Visiting cards.

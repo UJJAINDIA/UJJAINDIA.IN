@@ -236,3 +236,48 @@ td a:hover { color: var(--red); }
 .row-actions .link, .row-actions a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 10px; background: #f6f7f9; }
 .row-actions .link:hover, .row-actions a:hover { background: #eef0f3; }
 @media (max-width: 760px) { .row-actions .link, .row-actions a { min-height: 44px; padding: 0 16px; } }
+
+/* Digital visiting cards */
+.field-error { display: block; margin-top: 6px; color: var(--red-d); font-size: 13px; font-weight: 700; }
+[aria-invalid="true"] { border-color: var(--red) !important; box-shadow: 0 0 0 3px rgba(215,21,31,.12); }
+.thumb.round { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; }
+.vc-editor { grid-template-columns: minmax(0, 1fr) 380px; }
+.vc-side { display: grid; gap: 0; }
+.vc-preview .vc { margin: 4px auto 12px; }
+.vc-flipbtn { width: 100%; }
+.vc-share input { width: 100%; margin-bottom: 10px; }
+.vc-share__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.vc-share .hint { display: block; }
+.wa-field { display: grid; gap: 10px; align-content: start; padding-top: 4px; }
+.ctheme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.ctheme { position: relative; display: grid; gap: 3px; padding: 10px; border: 1.5px solid var(--line); border-radius: 14px; cursor: pointer; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.ctheme:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.ctheme input { position: absolute; opacity: 0; pointer-events: none; }
+.ctheme:has(input:checked) { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(22,24,29,.08); }
+.ctheme:has(input:checked)::after { content: "✓"; position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--ink); font-size: 13px; font-weight: 800; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.ctheme:has(input:focus-visible) { outline: 2px solid var(--red); outline-offset: 2px; }
+.ctheme__swatch { position: relative; display: block; height: 70px; margin-bottom: 6px; border-radius: 10px; background: var(--vc-bg); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.ctheme__swatch i { position: absolute; display: block; }
+.ctheme__swatch i:nth-child(1) { left: 10px; bottom: 12px; width: 22px; height: 22px; border-radius: 50%; background: var(--vc-accent); }
+.ctheme__swatch i:nth-child(2) { left: 40px; bottom: 24px; width: 56px; height: 7px; border-radius: 4px; background: var(--vc-ink); }
+.ctheme__swatch i:nth-child(3) { left: 40px; bottom: 12px; width: 38px; height: 5px; border-radius: 4px; background: var(--vc-muted); }
+.ctheme__name { font-size: 14px; font-weight: 700; }
+.ctheme__note { font-size: 12.5px; color: var(--muted); font-weight: 500; line-height: 1.35; }
+.vc-totals { display: block; margin: -10px 0 16px; }
+.vc-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.vc-item { display: grid; gap: 14px; margin: 0; padding: 18px; }
+.vc-item.is-hidden .vc-item__card { opacity: .55; filter: grayscale(.5); }
+.vc-item__card { display: block; text-decoration: none; }
+.vc-item__card .vc { max-width: none; }
+.vc-item__meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.vc-item__meta > div { display: grid; gap: 2px; min-width: 0; }
+.vc-item__name { font-weight: 800; font-size: 16px; color: var(--ink); text-decoration: none; }
+.vc-item__stats { display: flex; gap: 18px; margin: 0; font-size: 13.5px; color: var(--muted); }
+.vc-item__stats b { color: var(--ink); }
+.vc-item__actions { flex-wrap: wrap; justify-content: flex-start; padding-top: 12px; border-top: 1px solid var(--line); }
+.admin-toast { position: fixed; left: 50%; bottom: 24px; z-index: 90; margin: 0; padding: 12px 18px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+.admin-toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 1100px) { .vc-editor { grid-template-columns: 1fr; } .vc-side { position: static; order: -1; } .vc-preview .vc { max-width: 420px; } }
+@media (max-width: 640px) { .vc-share__btns { grid-template-columns: 1fr; } }
+.vc-item__actions { gap: 8px; }
+.vc-item__actions a, .vc-item__actions .link { text-decoration: none; font: 700 14px/1 var(--font); color: var(--red); }

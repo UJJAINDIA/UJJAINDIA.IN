@@ -1,12 +1,15 @@
 <?php
 require __DIR__ . '/../inc/admin.php';
+require __DIR__ . '/../inc/cards.php';
 require_admin();
+ensure_cards_table();
 $c = fn($sql) => (int)q($sql)->fetchColumn();
 $n = fn(int $k, string $one, string $many) => $k . ' ' . ($k === 1 ? $one : $many);
 $stats = [
   ['posts', 'Published posts', $c('SELECT COUNT(*) FROM posts WHERE published = 1'), $n($c('SELECT COUNT(*) FROM posts WHERE published = 0'), 'draft', 'drafts'), '/admin/posts.php'],
   ['projects', 'Published projects', $c('SELECT COUNT(*) FROM projects WHERE published = 1'), $n($c('SELECT COUNT(*) FROM projects WHERE published = 0'), 'draft', 'drafts'), '/admin/projects.php'],
   ['messages', 'Unread messages', $c('SELECT COUNT(*) FROM messages WHERE is_read = 0'), $c('SELECT COUNT(*) FROM messages') . ' in total', '/admin/messages.php'],
+  ['cards', 'Visiting cards', $c('SELECT COUNT(*) FROM cards WHERE published = 1'), $c('SELECT COALESCE(SUM(views),0) FROM cards') . ' card views', '/admin/cards.php'],
   ['media', 'Images', $c('SELECT COUNT(*) FROM media'), 'in the library', '/admin/media.php'],
 ];
 $msgs = q('SELECT id, name, service, created_at, is_read FROM messages ORDER BY created_at DESC LIMIT 5')->fetchAll();

@@ -54,6 +54,9 @@ function icon(string $n, int $size = 18): string {
         'media' => '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
         'messages' => '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
         'appearance' => '<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/>',
+        'cards' => '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16c.6-1.4 1.8-2 3-2s2.4.6 3 2M14 10h5M14 14h3"/>',
+        'qr' => '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',
+        'copy' => '<rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
         'account' => '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
         'logout' => '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
         'external' => '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
@@ -63,7 +66,7 @@ function icon(string $n, int $size = 18): string {
     return '<svg class="i" width="' . $size . '" height="' . $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $p . '</svg>';
 }
 
-function head(string $title, string $active = '', bool $nav = true): void {
+function head(string $title, string $active = '', bool $nav = true, array $css = []): void {
     $flash = $_SESSION['flash'] ?? ''; unset($_SESSION['flash']);
     $unread = 0; $email = '';
     if ($nav) {
@@ -72,10 +75,10 @@ function head(string $title, string $active = '', bool $nav = true): void {
             $email = (string)q('SELECT email FROM admins WHERE id = ?', [admin_id() ?? 0])->fetchColumn();
         } catch (Throwable $e) {}
     }
-    $groups = ['Overview' => ['index' => 'Dashboard'], 'Content' => ['posts' => 'Blog posts', 'projects' => 'Portfolio', 'categories' => 'Categories', 'media' => 'Images'], 'Inbox' => ['messages' => 'Messages'], 'Settings' => ['appearance' => 'Appearance', 'account' => 'Account']];
+    $groups = ['Overview' => ['index' => 'Dashboard'], 'Content' => ['posts' => 'Blog posts', 'projects' => 'Portfolio', 'categories' => 'Categories', 'media' => 'Images', 'cards' => 'Visiting cards'], 'Inbox' => ['messages' => 'Messages'], 'Settings' => ['appearance' => 'Appearance', 'account' => 'Account']];
     $h = (int)date('G'); $greet = $h < 12 ? 'Good morning' : ($h < 17 ? 'Good afternoon' : 'Good evening');
     ?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0f1013">
-<title><?= e($title) ?> | UJJAINDIA Admin</title><link rel="icon" href="/icon.png"><link rel="stylesheet" href="/admin/assets/admin.css?v=4"></head>
+<title><?= e($title) ?> | UJJAINDIA Admin</title><link rel="icon" href="/icon.png"><link rel="stylesheet" href="/admin/assets/admin.css?v=5"><?php foreach ($css as $href): ?><link rel="stylesheet" href="<?= e($href) ?>"><?php endforeach ?></head>
 <body class="<?= $nav ? 'has-nav' : 'bare' ?>">
 <?php if ($nav): ?>
 <aside id="side" class="side" aria-label="Admin">
@@ -101,7 +104,11 @@ function head(string $title, string $active = '', bool $nav = true): void {
 <?php endif ?>
 <main class="main"><?php if ($flash): ?><p class="flash" role="status"><?= e($flash) ?></p><?php endif;
 }
-function foot(): void { echo '</main><script src="/admin/assets/admin.js?v=3"></script></body></html>'; }
+function foot(array $js = []): void {
+    echo '</main><script src="/admin/assets/admin.js?v=3"></script>';
+    foreach ($js as $src) echo '<script src="' . e($src) . '"></script>';
+    echo '</body></html>';
+}
 
 /** Upload/remove cover for a form; returns the cover id to store. */
 function cover_from_form(?int $current): ?int {

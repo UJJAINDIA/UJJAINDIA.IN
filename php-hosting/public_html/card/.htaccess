@@ -1,0 +1,9 @@
+# Pretty card addresses: /card/your-name/  ->  /card/index.php?u=your-name
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /card/
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^([A-Za-z0-9-]{1,120})/?$ index.php?u=$1 [L,QSA]
+</IfModule>
+DirectoryIndex index.php
