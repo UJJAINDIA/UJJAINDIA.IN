@@ -58,3 +58,13 @@
     i.addEventListener('focus', function () { i.select(); if (navigator.clipboard) navigator.clipboard.writeText(i.value).catch(function () {}); });
   });
 })();
+
+/* Appearance: suggest a festival greeting when the banner text is empty */
+(function () {
+  var f = document.getElementById('themeForm'); if (!f) return;
+  var t = document.getElementById('bannerText');
+  f.addEventListener('change', function (ev) {
+    var r = ev.target; if (r.name !== 'theme' || !r.dataset.banner) return;
+    if (!t.value.trim()) { t.value = r.dataset.banner; var on = f.querySelector('[name=banner_on]'); if (on) on.checked = true; }
+  });
+})();

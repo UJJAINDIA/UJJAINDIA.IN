@@ -105,3 +105,10 @@ INSERT IGNORE INTO categories (type, name, slug) VALUES
  ('portfolio','SaaS Platforms','saas-platforms'),
  ('portfolio','AI Solutions','ai-solutions'),
  ('portfolio','E-Commerce','e-commerce');
+
+-- Site-wide settings such as the colour theme (edited in Admin > Appearance)
+CREATE TABLE IF NOT EXISTS settings (
+  k VARCHAR(64) NOT NULL PRIMARY KEY,
+  v TEXT NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

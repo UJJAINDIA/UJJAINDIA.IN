@@ -115,7 +115,7 @@ export function ArtCloud() {
       <svg className="sa-iso" viewBox="0 0 240 220">
         <defs>
           <linearGradient id="saPlat" x1="0" x2="1"><stop offset="0" stopColor="#ffffff" /><stop offset="1" stopColor="#eef0f4" /></linearGradient>
-          <linearGradient id="saCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff4650" /><stop offset="1" stopColor="#a90f17" /></linearGradient>
+          <linearGradient id="saCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--red-bright)" }} /><stop offset="1" style={{ stopColor: "var(--red-deep)" }} /></linearGradient>
         </defs>
         <path d="M120 112 L210 157 L120 202 L30 157 Z" fill="url(#saPlat)" className="sa-plat" />
         <path d="M30 157 L120 202 v6 L30 163 Z" className="sa-plat-l" /><path d="M120 202 L210 157 v6 L120 208 Z" className="sa-plat-r" />
@@ -171,7 +171,7 @@ export function ArtErp() {
             <span><small>Low stock</small><b className="is-red">7</b></span>
           </div>
           <svg className="sa-dash__chart" viewBox="0 0 200 70" preserveAspectRatio="none">
-            <defs><linearGradient id="saArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#d7151f" stopOpacity=".28" /><stop offset="1" stopColor="#d7151f" stopOpacity="0" /></linearGradient></defs>
+            <defs><linearGradient id="saArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--red)" }} stopOpacity=".28" /><stop offset="1" style={{ stopColor: "var(--red)" }} stopOpacity="0" /></linearGradient></defs>
             <path className="sa-area" d="M0 58 C20 52 30 40 50 44 S80 30 100 34 S130 16 150 22 S185 8 200 10 V70 H0 Z" fill="url(#saArea)" />
             <path className="sa-lineplot" d="M0 58 C20 52 30 40 50 44 S80 30 100 34 S130 16 150 22 S185 8 200 10" />
             <circle cx="150" cy="22" r="3.5" className="sa-dot" />

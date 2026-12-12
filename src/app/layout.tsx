@@ -8,6 +8,9 @@ import { Loader } from "@/components/Loader";
 import { Interactions, Cursor } from "@/components/Interactions";
 import { JsonLd } from "@/components/JsonLd";
 import { Pwa } from "@/components/Pwa";
+import { ThemeBar } from "@/components/ThemeBar";
+import { themeBootScript } from "@/lib/themes";
+import { PHP_MODE } from "@/lib/php";
 import { organizationLd } from "@/lib/seo";
 import { site } from "@/data/site";
 import "./globals.css";
@@ -32,10 +35,16 @@ export const viewport: Viewport = { themeColor: "#d7151f", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        {PHP_MODE && <script src="/api/theme.php" />}
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+      </head>
       <body>
         <JsonLd data={organizationLd()} />
         <Loader />
+        <ThemeBar />
         <Header />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />

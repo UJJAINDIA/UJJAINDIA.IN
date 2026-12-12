@@ -58,6 +58,7 @@ export function HeroScene() {
     const draw = () => {
       if (!ctx) return;
       ctx.clearRect(0, 0, w, h);
+      const accent = getComputedStyle(document.documentElement).getPropertyValue("--red-rgb").trim() || "215, 21, 31";
       for (const p of pts) {
         if (!reduce) {
           p.x += p.vx; p.y += p.vy;
@@ -68,7 +69,7 @@ export function HeroScene() {
         const py = p.y * h + cy * 14 * p.z;
         ctx.beginPath();
         ctx.arc(px, py, 0.8 + p.z * 1.6, 0, Math.PI * 2);
-        ctx.fillStyle = p.z > 0.72 ? `rgba(215,21,31,${0.35 + p.z * 0.4})` : `rgba(22,24,29,${0.12 + p.z * 0.2})`;
+        ctx.fillStyle = p.z > 0.72 ? `rgba(${accent},${0.35 + p.z * 0.4})` : `rgba(22,24,29,${0.12 + p.z * 0.2})`;
         ctx.fill();
       }
     };
