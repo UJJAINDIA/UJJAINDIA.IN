@@ -7,6 +7,7 @@ import { pageMeta } from "@/lib/seo";
 import { industries, getIndustry } from "@/data/industries";
 import { getService } from "@/data/services";
 import { PageHero, SectionHead } from "@/components/PageHero";
+import { IndustryVisual } from "@/components/IndustryVisual";
 import { PageArt } from "@/components/PageArt";
 import { FaqList } from "@/components/FaqList";
 import { FeatureGrid, DeliverySteps, DetailBanner } from "@/components/DetailBlocks";
@@ -32,7 +33,10 @@ export default async function IndustryPage({ params }: Props) {
   return (
     <>
       <PageHero crumbs={[{ name: "Industries", path: "/industries" }, { name: x.title, path: `/industries/${x.slug}` }]} title={`Software for ${x.title.toLowerCase()}`} lede={x.summary} aside={<PageArt seed={x.slug} icon={x.icon} labels={det ? det.useCases.map((u) => u.title) : x.solutions} variant="industry" />} />
-      <section className="section" style={{ paddingTop: 24 }}>
+      <div className="container ivis-band">
+        <IndustryVisual slug={x.slug} title={x.title} icon={x.icon} labels={det ? det.useCases.map((u) => u.title) : x.solutions} />
+      </div>
+      <section className="section" style={{ paddingTop: 48 }}>
         <div className="container detail">
           <div>
             {det && <div className="overview"><h2>Overview</h2><p>{det.overview}</p></div>}

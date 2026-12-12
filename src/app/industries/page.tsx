@@ -3,6 +3,8 @@ import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { Icon } from "@/components/Icon";
 import { industries } from "@/data/industries";
+import { IndustryVisual } from "@/components/IndustryVisual";
+import { industryDetails } from "@/data/details/industries";
 import { PageArt } from "@/components/PageArt";
 import { DeliverySteps, DetailBanner } from "@/components/DetailBlocks";
 import { FaqList } from "@/components/FaqList";
@@ -18,10 +20,12 @@ export default function IndustriesPage() {
       <section className="section" style={{ paddingTop: 24 }}>
         <div className="container grid grid--services">
           {industries.map((x) => (
-            <article key={x.slug} className="card">
-              <span className="icon3d icon3d--sm" aria-hidden="true"><span className="icon3d__face"><Icon name={x.icon} size={18} /></span></span>
-              <h3><Link href={`/industries/${x.slug}`} className="stretched">{x.title}</Link></h3>
-              <p>{x.summary}</p>
+            <article key={x.slug} className="card card--ind">
+              <IndustryVisual slug={x.slug} title={x.title} icon={x.icon} labels={(industryDetails[x.slug]?.useCases.map((u) => u.title) ?? x.solutions)} compact />
+              <div className="card--ind__body">
+                <h3><Icon name={x.icon} size={20} /><Link href={`/industries/${x.slug}`} className="stretched">{x.title}</Link></h3>
+                <p>{x.summary}</p>
+              </div>
             </article>
           ))}
         </div>
