@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { postsForService } from "@/data/posts";
+import { PostCard } from "@/components/blog/PostCard";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/data/site";
 import { services, getService } from "@/data/services";
@@ -27,6 +29,7 @@ export default async function ServicePage({ params }: Props) {
   const s = getService((await params).slug);
   if (!s) notFound();
   const related = services.filter((x) => x.group === s.group && x.slug !== s.slug).slice(0, 3);
+  const guides = postsForService(s.slug).slice(0, 3);
   const det = serviceDetails[s.slug];
   const inds = industries.filter((x) => x.services.includes(s.slug)).slice(0, 8);
   return (
@@ -89,6 +92,14 @@ export default async function ServicePage({ params }: Props) {
           <div className="container">
             <SectionHead title="Related services" />
             <div className="related">{related.map((r) => <ServiceCard key={r.slug} s={r} />)}</div>
+          </div>
+        </section>
+      )}
+      {guides.length > 0 && (
+        <section className="section">
+          <div className="container">
+            <SectionHead title={`Guides on ${s.title.toLowerCase()}`} action={<Link href="/insights" className="text-link" style={{ marginTop: 0 }}>All articles</Link>} />
+            <div className="grid grid--posts">{guides.map((g) => <PostCard key={g.slug} p={g} />)}</div>
           </div>
         </section>
       )}

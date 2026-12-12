@@ -1,4 +1,11 @@
-export const postCategories = ["Artificial Intelligence", "Software Development", "Cloud Computing", "Business Automation", "Technology Trends", "Digital Transformation"] as const;
+import { webPosts } from "./blog/web";
+import { appPosts } from "./blog/apps";
+import { aiPosts } from "./blog/ai";
+import { softwarePosts } from "./blog/software";
+import { industryPosts1 } from "./blog/industries1";
+import { industryPosts2 } from "./blog/industries2";
+
+export const postCategories = ["Website Development", "Mobile App Development", "Artificial Intelligence", "Industry Guides", "Software Development", "Cloud Computing", "Business Automation", "Technology Trends", "Digital Transformation"] as const;
 export type PostCategory = (typeof postCategories)[number];
 
 export type Post = {
@@ -8,10 +15,19 @@ export type Post = {
   excerpt: string;
   date: string; // ISO
   readMinutes: number;
+  /** Primary search phrase the article targets. */
+  keyword?: string;
+  tags?: string[];
+  takeaways?: string[];
+  faqs?: { q: string; a: string }[];
+  /** Related service slugs for internal links. */
+  services?: string[];
+  /** Related industry slug for internal links. */
+  industry?: string;
   body: { heading?: string; paragraphs: string[]; list?: string[] }[];
 };
 
-export const posts: Post[] = [
+const basePosts: Post[] = [
   {
     slug: "where-ai-pays-off-for-mid-sized-businesses",
     title: "Where AI actually pays off for mid-sized businesses",
@@ -97,5 +113,10 @@ export const posts: Post[] = [
   },
 ];
 
+export const posts: Post[] = [...basePosts, ...webPosts, ...appPosts, ...aiPosts, ...softwarePosts, ...industryPosts1, ...industryPosts2];
+
 export const sortedPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date));
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
+
+export const postsForIndustry = (slug: string) => sortedPosts.filter((p) => p.industry === slug);
+export const postsForService = (slug: string) => sortedPosts.filter((p) => p.services?.includes(slug));

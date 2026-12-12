@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { PostCard } from "./blog/PostCard";
+export { PostCard };
 import { ArrowRight, Check } from "lucide-react";
 import { stats, statsAreVerified, site, tel } from "@/data/site";
 import { faqs } from "@/data/faqs";
@@ -218,21 +220,6 @@ export function InsightsSection() {
         </div>
       </div>
     </section>
-  );
-}
-
-export function PostCard({ p }: { p: { slug: string; title: string; category: string; excerpt: string; date: string; readMinutes: number; cover?: string | null } }) {
-  return (
-    <article className={`card card--post${p.cover ? " card--post-img" : ""}`}>
-      {p.cover && <img className="card--post__img" src={p.cover} alt="" loading="lazy" />}
-      <p className="card__meta">{p.category}</p>
-      <h3><Link href={`/insights/${p.slug}`} className="stretched">{p.title}</Link></h3>
-      <p>{p.excerpt}</p>
-      <p className="card__foot">
-        <time dateTime={p.date}>{new Date(p.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</time>
-        <span>{p.readMinutes} min read</span>
-      </p>
-    </article>
   );
 }
 
