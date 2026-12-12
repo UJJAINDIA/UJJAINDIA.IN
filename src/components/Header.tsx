@@ -1,0 +1,231 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { nav } from "@/data/site";
+import { services, serviceGroups } from "@/data/services";
+import { solutions } from "@/data/solutions";
+import { industries } from "@/data/industries";
+import { Icon } from "./Icon";
+import { Logo } from "./Logo";
+import { Magnetic } from "./Magnetic";
+
+type MegaKey = "services" | "solutions" | "industries";
+
+function MegaPanel({ kind, onNavigate }: { kind: MegaKey; onNavigate: () => void }) {
+  if (kind === "services") {
+    return (
+      <div className="mega__inner mega__inner--services">
+        {serviceGroups.map((g) => (
+          <div key={g}>
+            <p className="mega__group">{g}</p>
+            <ul>
+              {services.filter((s) => s.group === g).map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/services/${s.slug}`} onClick={onNavigate} className="mega__link">
+                    <Icon name={s.icon} size={18} />
+                    <span>{s.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <Link href="/services" onClick={onNavigate} className="mega__all">See all 18 services</Link>
+      </div>
+    );
+  }
+  if (kind === "solutions") {
+    return (
+      <div className="mega__inner mega__inner--solutions">
+        <ul className="mega__cols">
+          {solutions.map((s) => (
+            <li key={s.slug}>
+              <Link href={`/solutions/${s.slug}`} onClick={onNavigate} className="mega__link mega__link--rich">
+                <Icon name={s.icon} size={18} />
+                <span>
+                  <strong>{s.title}</strong>
+                  <small>{s.summary}</small>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link href="/solutions" onClick={onNavigate} className="mega__all">Compare all solutions</Link>
+      </div>
+    );
+  }
+  return (
+    <div className="mega__inner mega__inner--industries">
+      <ul className="mega__cols mega__cols--5">
+        {industries.map((s) => (
+          <li key={s.slug}>
+            <Link href={`/industries/${s.slug}`} onClick={onNavigate} className="mega__link">
+              <Icon name={s.icon} size={18} />
+              <span>{s.title}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <Link href="/industries" onClick={onNavigate} className="mega__all">See every industry we serve</Link>
+    </div>
+  );
+}
+
+export function Header() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState<MegaKey | null>(null);
+  const [drawer, setDrawer] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [expanded, setExpanded] = useState<MegaKey | null>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setOpen(null);
+    setDrawer(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = drawer ? "hidden" : "";
+    if (drawer) drawerRef.current?.querySelector<HTMLElement>("a,button")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(null);
+        setDrawer(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [drawer]);
+
+  const enter = (k: MegaKey) => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setOpen(k);
+  };
+  const leave = () => {
+    closeTimer.current = setTimeout(() => setOpen(null), 160);
+  };
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+
+  return (
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " has-mega" : ""}`}>
+      <a href="#main" className="skip-link">Skip to content</a>
+      <div className="site-header__bar container">
+        <Logo />
+        <nav aria-label="Main" className="primary-nav">
+          <ul>
+            {nav.map((item) =>
+              item.mega ? (
+                <li key={item.href} onMouseEnter={() => enter(item.mega!)} onMouseLeave={leave}>
+                  <div className="primary-nav__split">
+                    <Link href={item.href} className={isActive(item.href) ? "is-active" : undefined}>{item.label}</Link>
+                    <button
+                      type="button"
+                      className="primary-nav__toggle"
+                      aria-expanded={open === item.mega}
+                      aria-controls={`mega-${item.mega}`}
+                      aria-label={`Show ${item.label.toLowerCase()} menu`}
+                      onClick={() => setOpen(open === item.mega ? null : item.mega!)}
+                    >
+                      <ChevronDown size={14} aria-hidden="true" />
+                    </button>
+                  </div>
+                  <div
+                    id={`mega-${item.mega}`}
+                    className={`mega${open === item.mega ? " is-open" : ""}`}
+                    hidden={open !== item.mega}
+                  >
+                    <div className="container">
+                      <MegaPanel kind={item.mega} onNavigate={() => setOpen(null)} />
+                    </div>
+                  </div>
+                </li>
+              ) : (
+                <li key={item.href}>
+                  <Link href={item.href} className={isActive(item.href) ? "is-active" : undefined}>{item.label}</Link>
+                </li>
+              ),
+            )}
+          </ul>
+        </nav>
+        <div className="site-header__actions">
+          <Link href="/contact?intent=quote#enquiry" className="btn btn--ghost btn--sm">Get a quote</Link>
+          <Magnetic>
+            <Link href="/contact#enquiry" className="btn btn--red btn--sm">Let&apos;s talk</Link>
+          </Magnetic>
+          <button
+            type="button"
+            className="hamburger"
+            aria-label="Open menu"
+            aria-expanded={drawer}
+            aria-controls="mobile-drawer"
+            onClick={() => setDrawer(true)}
+          >
+            <Menu size={22} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <div className={`drawer-scrim${drawer ? " is-open" : ""}`} onClick={() => setDrawer(false)} aria-hidden="true" />
+      <div
+        id="mobile-drawer"
+        ref={drawerRef}
+        className={`drawer${drawer ? " is-open" : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        inert={!drawer}
+      >
+        <div className="drawer__top">
+          <Logo onClick={() => setDrawer(false)} />
+          <button type="button" className="hamburger" aria-label="Close menu" onClick={() => setDrawer(false)}>
+            <X size={22} aria-hidden="true" />
+          </button>
+        </div>
+        <ul className="drawer__list">
+          {nav.map((item, idx) => (
+            <li key={item.href} style={{ ["--i" as string]: idx }}>
+              {item.mega ? (
+                <>
+                  <button
+                    type="button"
+                    className="drawer__item"
+                    aria-expanded={expanded === item.mega}
+                    onClick={() => setExpanded(expanded === item.mega ? null : item.mega!)}
+                  >
+                    {item.label}
+                    <ChevronDown size={18} aria-hidden="true" />
+                  </button>
+                  {expanded === item.mega && (
+                    <ul className="drawer__sub">
+                      <li><Link href={item.href}>All {item.label.toLowerCase()}</Link></li>
+                      {(item.mega === "services" ? services : item.mega === "solutions" ? solutions : industries).map((x) => (
+                        <li key={x.slug}><Link href={`${item.href}/${x.slug}`}>{x.title}</Link></li>
+                      ))}
+                    </ul>
+                  )}
+                </>
+              ) : (
+                <Link href={item.href} className="drawer__item">{item.label}</Link>
+              )}
+            </li>
+          ))}
+        </ul>
+        <div className="drawer__actions">
+          <Link href="/contact?intent=quote#enquiry" className="btn btn--ghost">Get a quote</Link>
+          <Link href="/contact#enquiry" className="btn btn--red">Let&apos;s talk</Link>
+        </div>
+      </div>
+    </header>
+  );
+}
