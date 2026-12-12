@@ -2,7 +2,7 @@ import { pageMeta } from "@/lib/seo";
 import { site } from "@/data/site";
 import { PageHero } from "@/components/PageHero";
 
-export const metadata = pageMeta({ title: "Terms and conditions", path: "/terms", description: "Terms that govern use of the UJJAINDIA Group website." });
+export const metadata = pageMeta({ title: "Terms and conditions", path: "/terms", description: "Terms that govern use of the UJJAINDIA website." });
 
 export default function TermsPage() {
   return (

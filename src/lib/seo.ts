@@ -14,15 +14,17 @@ export function pageMeta({ title, description, path }: { title: string; descript
 
 export const organizationLd = () => ({
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["Organization", "LocalBusiness"],
   name: site.legalName,
   alternateName: site.name,
   url: site.url,
   logo: `${site.url}/brand/mark-512.png`,
   slogan: site.tagline,
   description: site.description,
-  ...(site.email ? { email: site.email } : {}),
-  ...(site.phone ? { telephone: site.phone } : {}),
+  email: site.emails[0],
+  telephone: site.phones[0],
+  address: { "@type": "PostalAddress", streetAddress: site.addressParts.street, addressLocality: site.addressParts.city, addressRegion: site.addressParts.region, postalCode: site.addressParts.postalCode, addressCountry: site.addressParts.country },
+  contactPoint: site.phones.map((p) => ({ "@type": "ContactPoint", telephone: p, contactType: "sales", areaServed: "IN", availableLanguage: ["en", "hi"] })),
   ...(site.social.length ? { sameAs: site.social.map((s) => s.href) } : {}),
 });
 

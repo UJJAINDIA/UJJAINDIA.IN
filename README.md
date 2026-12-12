@@ -1,6 +1,6 @@
 # UJJAINDIA website
 
-Company website for UJJAINDIA Group (ujjait.com). Built with Next.js 16 (App Router), React 19 and TypeScript. No CSS framework: the design system lives in `src/app/globals.css`.
+Company website for UJJAINDIA (ujjaindia.in). Built with Next.js 16 (App Router), React 19 and TypeScript. No CSS framework: the design system lives in `src/app/globals.css`.
 
 ## Run it
 
@@ -23,7 +23,7 @@ Everything is set through environment variables (see `.env.example`). Anything l
 
 | Variable | What it controls |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical URL, sitemap and Open Graph (default `https://ujjait.com`) |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL, sitemap and Open Graph (default `https://ujjaindia.in`) |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Email shown in contact section and footer |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Shows the floating WhatsApp button and contact WhatsApp button |
 | `NEXT_PUBLIC_PHONE`, `NEXT_PUBLIC_ADDRESS` | Contact details |

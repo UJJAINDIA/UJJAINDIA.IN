@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
-import { site } from "@/data/site";
+import { site, tel } from "@/data/site";
 import { Logo } from "./Logo";
 import { Magnetic } from "./Magnetic";
 
@@ -42,9 +42,9 @@ export function Footer() {
             <p>{site.description}</p>
             <ul className="site-footer__contact">
               <li><ArrowUpRight size={16} aria-hidden="true" /><a href={site.url}>{site.domain}</a></li>
-              {site.email && <li><Mail size={16} aria-hidden="true" /><a href={`mailto:${site.email}`}>{site.email}</a></li>}
-              {site.phone && <li><Phone size={16} aria-hidden="true" /><a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></li>}
-              {site.address && <li><MapPin size={16} aria-hidden="true" /><span>{site.address}</span></li>}
+              {site.phones.map((p) => <li key={p}><Phone size={16} aria-hidden="true" /><a href={tel(p)}>{p}</a></li>)}
+              {site.emails.map((e) => <li key={e}><Mail size={16} aria-hidden="true" /><a href={`mailto:${e}`}>{e}</a></li>)}
+              <li><MapPin size={16} aria-hidden="true" /><a href={site.mapLink} target="_blank" rel="noopener noreferrer">{site.address}</a></li>
             </ul>
             {site.social.length > 0 && (
               <ul className="site-footer__social" aria-label="Social media">
@@ -73,8 +73,8 @@ export function Footer() {
       </div>
 
       <div className="container site-footer__base">
-        <p>© 2026 UJJAINDIA Group. All Rights Reserved.</p>
-        <p>Made in India for clients worldwide</p>
+        <p>© 2026 UJJAINDIA. All Rights Reserved.</p>
+        <p>Indian Software Development Company, Pune</p>
       </div>
     </footer>
   );

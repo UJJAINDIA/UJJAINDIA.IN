@@ -488,8 +488,20 @@ main:focus { outline: none; }
 .floating__top { background: #fff; color: var(--ink); border: 1px solid var(--line); opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .3s, transform .3s var(--ease); }
 .floating__top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
 .floating__top:hover { background: var(--ink); color: #fff; }
+.floating { justify-items: end; }
+.floating__btn { position: relative; transition: transform .25s var(--ease), background .2s; }
 .floating__wa { background: #1f8f4e; color: #fff; }
 .floating__wa:hover { background: #17733e; }
+.floating__call { background: var(--red); color: #fff; }
+.floating__call:hover { background: var(--red-deep); }
+.floating__wa:hover, .floating__call:hover { transform: translateY(-2px) scale(1.05); }
+.floating__wa::before, .floating__call::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; z-index: -1; animation: fab-pulse 2.4s var(--ease) infinite; }
+.floating__call::before { animation-delay: 1.2s; }
+@keyframes fab-pulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.7); opacity: 0; } }
+.floating__label { position: absolute; right: calc(100% + 12px); top: 50%; transform: translate(8px, -50%); white-space: nowrap; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .25s var(--ease); box-shadow: var(--shadow-2); }
+.floating__btn:hover .floating__label, .floating__btn:focus-visible .floating__label { opacity: 1; transform: translate(0, -50%); }
+@media (max-width: 640px) { .floating { right: 14px; bottom: 14px; gap: 10px; } .floating__btn { width: 48px; height: 48px; } }
+@media (prefers-reduced-motion: reduce) { .floating__wa::before, .floating__call::before { animation: none; display: none; } }
 
 /* Loader */
 .loader { position: fixed; inset: 0; z-index: 200; background: #fff; display: grid; place-items: center; transition: opacity .5s var(--ease), visibility .5s; }

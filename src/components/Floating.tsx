@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUp } from "lucide-react";
-import { whatsappLink } from "@/data/site";
+import { ArrowUp, Phone } from "lucide-react";
+import { site, whatsappLink, tel } from "@/data/site";
 
 function WhatsAppGlyph() {
   return (
@@ -33,10 +33,15 @@ export function FloatingActions() {
         <ArrowUp size={20} aria-hidden="true" />
       </button>
       {wa && (
-        <a href={wa} className="floating__btn floating__wa" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+        <a href={wa} className="floating__btn floating__wa" target="_blank" rel="noopener noreferrer" aria-label={`Chat on WhatsApp, ${site.phones[0]}`}>
           <WhatsAppGlyph />
+          <span className="floating__label" aria-hidden="true">WhatsApp us</span>
         </a>
       )}
+      <a href={tel(site.phones[0])} className="floating__btn floating__call" aria-label={`Call ${site.phones[0]}`}>
+        <Phone size={22} aria-hidden="true" />
+        <span className="floating__label" aria-hidden="true">Call {site.phones[0]}</span>
+      </a>
     </div>
   );
 }

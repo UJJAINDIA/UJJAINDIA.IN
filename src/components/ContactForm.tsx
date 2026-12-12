@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { services } from "@/data/services";
-import { site } from "@/data/site";
+import { site, tel } from "@/data/site";
 
 type Errors = Partial<Record<string, string>>;
 const budgets = ["Under ₹5 lakh", "₹5–15 lakh", "₹15–50 lakh", "Above ₹50 lakh", "Not sure yet"];
@@ -132,7 +132,7 @@ export function ContactForm() {
       {status === "error" && (
         <p className="form__alert" role="alert">
           {message}
-          {site.email && <> You can also email <a href={`mailto:${site.email}`}>{site.email}</a>.</>}
+          {site.email && <> You can also email <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={tel(site.phones[0])}>{site.phones[0]}</a>.</>}
         </p>
       )}
       <div className="form__foot">

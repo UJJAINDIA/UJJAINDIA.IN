@@ -2,7 +2,7 @@ import { pageMeta } from "@/lib/seo";
 import { site } from "@/data/site";
 import { PageHero } from "@/components/PageHero";
 
-export const metadata = pageMeta({ title: "Privacy policy", path: "/privacy-policy", description: "How UJJAINDIA Group collects, uses and protects personal information submitted through this website." });
+export const metadata = pageMeta({ title: "Privacy policy", path: "/privacy-policy", description: "How UJJAINDIA collects, uses and protects personal information submitted through this website." });
 
 export default function PrivacyPage() {
   return (
