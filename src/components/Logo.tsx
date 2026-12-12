@@ -1,21 +1,17 @@
 import Link from "next/link";
 
-export function LogoMark({ size = 30 }: { size?: number }) {
-  // Meridian mark: a sphere cut by a red meridian, a nod to Ujjain's historic prime meridian.
+/** Brand logo (UJJAINDIA Technology). `light` is the version for dark backgrounds. */
+export function Logo({ onClick, light = false, height = 40 }: { onClick?: () => void; light?: boolean; height?: number }) {
+  const width = Math.round((606 / 132) * height);
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" strokeWidth="2" />
-      <ellipse cx="16" cy="16" rx="6" ry="14" fill="none" stroke="var(--red)" strokeWidth="2.4" />
-      <path d="M2 16h28" stroke="currentColor" strokeWidth="2" />
-    </svg>
+    <Link href="/" className="logo" aria-label="UJJAINDIA Technology home" onClick={onClick}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={light ? "/brand/logo-light.png" : "/brand/logo.png"} alt="UJJAINDIA Technology" width={width} height={height} className="logo__img" decoding="async" />
+    </Link>
   );
 }
 
-export function Logo({ onClick }: { onClick?: () => void }) {
-  return (
-    <Link href="/" className="logo" aria-label="UJJAINDIA home" onClick={onClick}>
-      <LogoMark />
-      <span className="logo__word">UJJAINDIA</span>
-    </Link>
-  );
+export function LogoMark({ size = 30 }: { size?: number }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/brand/mark-192.png" alt="" width={size} height={size} aria-hidden="true" decoding="async" />;
 }

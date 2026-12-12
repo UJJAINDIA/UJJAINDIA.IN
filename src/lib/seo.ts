@@ -18,7 +18,7 @@ export const organizationLd = () => ({
   name: site.legalName,
   alternateName: site.name,
   url: site.url,
-  logo: `${site.url}/icon.svg`,
+  logo: `${site.url}/brand/mark-512.png`,
   slogan: site.tagline,
   description: site.description,
   ...(site.email ? { email: site.email } : {}),

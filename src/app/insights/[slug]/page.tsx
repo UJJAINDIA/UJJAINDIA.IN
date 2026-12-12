@@ -25,7 +25,7 @@ export default async function PostPage({ params }: Props) {
   const date = new Date(p.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.excerpt, datePublished: p.date, articleSection: p.category, author: { "@type": "Organization", name: site.legalName }, publisher: { "@type": "Organization", name: site.legalName, logo: { "@type": "ImageObject", url: `${site.url}/icon.svg` } }, mainEntityOfPage: `${site.url}/insights/${p.slug}` }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.excerpt, datePublished: p.date, articleSection: p.category, author: { "@type": "Organization", name: site.legalName }, publisher: { "@type": "Organization", name: site.legalName, logo: { "@type": "ImageObject", url: `${site.url}/brand/mark-512.png` } }, mainEntityOfPage: `${site.url}/insights/${p.slug}` }} />
       <PageHero crumbs={[{ name: "Insights", path: "/insights" }, { name: p.title, path: `/insights/${p.slug}` }]} title={p.title} lede={p.excerpt}>
         <p className="post-meta"><span>{p.category}</span><time dateTime={p.date}>{date}</time><span>{p.readMinutes} min read</span></p>
       </PageHero>

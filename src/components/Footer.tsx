@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 import { site } from "@/data/site";
-import { LogoMark } from "./Logo";
+import { Logo } from "./Logo";
 import { Magnetic } from "./Magnetic";
 
 const cols = [
@@ -38,10 +38,7 @@ export function Footer() {
 
         <div className="site-footer__grid">
           <div className="site-footer__brand">
-            <Link href="/" className="logo logo--light" aria-label="UJJAINDIA home">
-              <LogoMark />
-              <span className="logo__word">UJJAINDIA</span>
-            </Link>
+            <Logo light height={46} />
             <p>{site.description}</p>
             <ul className="site-footer__contact">
               <li><ArrowUpRight size={16} aria-hidden="true" /><a href={site.url}>{site.domain}</a></li>
