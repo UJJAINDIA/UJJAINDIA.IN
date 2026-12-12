@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PostCard } from "./blog/PostCard";
 export { PostCard };
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { stats, statsAreVerified, site, tel } from "@/data/site";
 import { faqs } from "@/data/faqs";
 import { FaqList } from "./FaqList";
@@ -141,7 +141,27 @@ export function TechSection() {
   );
 }
 
-export function SolutionsSection() {
+export function SolutionsSection({ variant = "cards" }: { variant?: "cards" | "list" }) {
+  if (variant === "list") {
+    return (
+      <section className="section section--mist" aria-labelledby="solutions-title">
+        <div className="container">
+          <SectionHead id="solutions-title" title="Ready-to-tailor solutions" lede="Proven platforms we adapt to your business, so you launch in weeks instead of months." action={<Link href="/solutions" className="btn btn--ghost">All solutions</Link>} />
+          <ul className="sollist">
+            {solutions.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/solutions/${s.slug}`} className="sollist__a">
+                  <span className="sollist__ic"><Icon name={s.icon} size={20} /></span>
+                  <span className="sollist__t"><strong>{s.title}</strong><small>{s.summary}</small></span>
+                  <ArrowUpRight size={18} className="sollist__go" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="section section--mist" aria-labelledby="solutions-title">
       <div className="container">

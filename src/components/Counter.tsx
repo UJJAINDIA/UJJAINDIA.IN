@@ -25,7 +25,8 @@ export function Counter({ value, suffix = "" }: { value: number; suffix?: string
     return () => io.disconnect();
   }, [value]);
   return (
-    <span ref={ref} aria-label={`${value}${suffix}`}>
+    <span ref={ref}>
+      <span className="sr-only">{`${value}${suffix}`}</span>
       <span aria-hidden="true">{n}{suffix}</span>
     </span>
   );

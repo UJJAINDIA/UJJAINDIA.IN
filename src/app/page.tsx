@@ -10,9 +10,8 @@ import { Testimonials } from "@/components/Testimonials";
 import { ContactSection } from "@/components/ContactSection";
 import { SectionHead } from "@/components/PageHero";
 import {
-  Stats, AboutSection, ServicesSection, IndustriesSection, TechSection, SolutionsSection,
-  ProcessSection, WhySection, InsightsSection, CtaSection, TechMarquee, EngagementSection,
-  PromoBanner, HomeFaqSection,
+  Stats, AboutSection, ServicesSection, IndustriesSection, SolutionsSection,
+  ProcessSection, WhySection, InsightsSection, TechMarquee, HomeFaqSection,
 } from "@/components/sections";
 
 export default async function Home() {
@@ -25,26 +24,22 @@ export default async function Home() {
       <Stats />
       <TechMarquee />
       <AboutSection />
-      <ServicesSection limit={9} />
+      <ServicesSection limit={6} />
       <IndustriesSection />
-      <TechSection />
-      <SolutionsSection />
-      <PromoBanner />
+      <SolutionsSection variant="list" />
       <ProcessSection />
 
       <section className="section" aria-labelledby="work-title">
         <div className="container">
           <SectionHead id="work-title" title="Portfolio and case studies" lede="A look at the kinds of products we design and build." action={<Link href="/portfolio" className="btn btn--ghost">Full portfolio</Link>} />
-          {PHP_MODE ? <PhpPortfolioGrid limit={6} /> : <PortfolioGrid live={live} limit={6} />}
+          {PHP_MODE ? <PhpPortfolioGrid limit={3} /> : <PortfolioGrid live={live} limit={3} />}
         </div>
       </section>
 
       <WhySection />
-      <EngagementSection />
       <Testimonials />
       <InsightsSection />
       <HomeFaqSection />
-      <CtaSection />
       <ContactSection />
     </>
   );

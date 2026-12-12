@@ -121,6 +121,19 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // The header shrinks when scrolled (smaller logo), which shifts the nav links: keep the pill under the current link.
+  useEffect(() => {
+    const t1 = setTimeout(toActive, 30);
+    const t2 = setTimeout(toActive, 560);
+    const bar = barRef.current;
+    const ro = bar ? new ResizeObserver(() => toActive()) : null;
+    const logo = bar?.querySelector(".logo__img");
+    if (ro && listRef.current) ro.observe(listRef.current);
+    if (ro && logo) ro.observe(logo);
+    return () => { clearTimeout(t1); clearTimeout(t2); ro?.disconnect(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scrolled]);
+
   useEffect(() => {
     setOpen(null);
     setDrawer(false);

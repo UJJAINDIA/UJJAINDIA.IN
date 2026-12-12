@@ -61,7 +61,7 @@ code { background: #eceef2; padding: 1px 6px; border-radius: 6px; }
 .auth-split { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
 .auth-hero { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: clamp(28px, 5vw, 64px); color: #fff;
   background: radial-gradient(80% 60% at 80% 20%, #ff3b45 0%, var(--red) 35%, #6d0a10 80%, #2a0507 100%); }
-.auth-hero img { position: absolute; top: clamp(28px, 5vw, 56px); left: clamp(28px, 5vw, 64px); }
+.auth-hero img { position: absolute; z-index: 2; top: clamp(28px, 5vw, 56px); left: clamp(28px, 5vw, 64px); max-width: calc(100% - 56px); height: auto; max-height: 40px; filter: brightness(0) invert(1); }
 .auth-hero__title { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.15; max-width: 16ch; letter-spacing: -0.02em; }
 .auth-hero__sub { margin: 0; max-width: 40ch; opacity: .85; }
 .auth-hero__art { position: absolute; inset: 0; pointer-events: none; }
@@ -142,7 +142,7 @@ td a:hover { color: var(--red); }
 .row-actions form { margin: 0; }
 .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; background: #eff0f3; color: var(--muted); font-size: 12px; font-weight: 700; }
 .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.pill--on { background: #e8f6ee; color: #1f8f4e; }
+.pill--on { background: #e8f6ee; color: #125f33; }
 
 /* Dashboard stats */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 20px; }
@@ -231,3 +231,8 @@ td a:hover { color: var(--red); }
 .theme__name { font-size: 14.5px; }
 .theme__name em { font-style: normal; font-size: 11px; font-weight: 700; padding: 2px 8px; margin-left: 4px; border-radius: 99px; background: #e7f6ee; color: #17733e; vertical-align: 2px; }
 .theme__note { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+
+/* Comfortable tap targets for row actions */
+.row-actions .link, .row-actions a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 10px; background: #f6f7f9; }
+.row-actions .link:hover, .row-actions a:hover { background: #eef0f3; }
+@media (max-width: 760px) { .row-actions .link, .row-actions a { min-height: 44px; padding: 0 16px; } }

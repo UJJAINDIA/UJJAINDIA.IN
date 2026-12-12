@@ -75,7 +75,7 @@ function head(string $title, string $active = '', bool $nav = true): void {
     $groups = ['Overview' => ['index' => 'Dashboard'], 'Content' => ['posts' => 'Blog posts', 'projects' => 'Portfolio', 'categories' => 'Categories', 'media' => 'Images'], 'Inbox' => ['messages' => 'Messages'], 'Settings' => ['appearance' => 'Appearance', 'account' => 'Account']];
     $h = (int)date('G'); $greet = $h < 12 ? 'Good morning' : ($h < 17 ? 'Good afternoon' : 'Good evening');
     ?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0f1013">
-<title><?= e($title) ?> | UJJAINDIA Admin</title><link rel="icon" href="/icon.png"><link rel="stylesheet" href="/admin/assets/admin.css?v=3"></head>
+<title><?= e($title) ?> | UJJAINDIA Admin</title><link rel="icon" href="/icon.png"><link rel="stylesheet" href="/admin/assets/admin.css?v=4"></head>
 <body class="<?= $nav ? 'has-nav' : 'bare' ?>">
 <?php if ($nav): ?>
 <aside id="side" class="side" aria-label="Admin">
