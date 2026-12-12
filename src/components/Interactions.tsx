@@ -14,8 +14,12 @@ export function Interactions() {
   const pathname = usePathname();
 
   useEffect(() => {
+    // Pause looping animations in sections that are off screen (saves battery and keeps scrolling smooth)
+    const heavy = document.querySelectorAll(".scene, .hslider, .stack3d, .part__stage, .tcube, .knot, .site-footer__ring, .marquee, .ivis, .eco, .office, [data-anim]");
+    const pauser = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle("anim-off", !e.isIntersecting)), { rootMargin: "120px 0px" });
+    heavy.forEach((el) => pauser.observe(el));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    if (reduce) return () => pauser.disconnect();
     const root = document.documentElement;
     root.classList.add("js-anim");
 
@@ -77,6 +81,7 @@ export function Interactions() {
 
     return () => {
       io.disconnect();
+      pauser.disconnect();
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
@@ -100,6 +105,7 @@ export function Cursor() {
     let x = -100, y = -100, rx = -100, ry = -100, raf = 0;
     const move = (e: PointerEvent) => {
       x = e.clientX; y = e.clientY;
+      if (!raf) raf = requestAnimationFrame(loop);
       dot.style.transform = `translate(${x}px, ${y}px)`;
       const t = e.target as HTMLElement;
       ring.classList.toggle("is-hover", !!t.closest("a, button, [role=button], input, select, textarea, label, .eco__chip, .flip"));
@@ -107,7 +113,8 @@ export function Cursor() {
     const loop = () => {
       rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;
       ring.style.transform = `translate(${rx}px, ${ry}px)`;
-      raf = requestAnimationFrame(loop);
+      // Stop when the ring has caught up; the next pointer move starts it again
+      raf = Math.abs(x - rx) + Math.abs(y - ry) > 0.3 ? requestAnimationFrame(loop) : 0;
     };
     const down = () => ring.classList.add("is-down");
     const up = () => ring.classList.remove("is-down");
@@ -118,7 +125,6 @@ export function Cursor() {
     window.addEventListener("pointerup", up);
     document.addEventListener("mouseleave", hide);
     document.addEventListener("mouseenter", show);
-    raf = requestAnimationFrame(loop);
     return () => {
       cancelAnimationFrame(raf);
       ring.remove(); dot.remove();

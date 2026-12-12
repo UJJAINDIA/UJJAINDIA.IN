@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 
 /** Brand logo (UJJAINDIA Technology). `light` is the version for dark backgrounds. */
 export function Logo({ onClick, light = false, height = 40 }: { onClick?: () => void; light?: boolean; height?: number }) {
@@ -6,7 +6,7 @@ export function Logo({ onClick, light = false, height = 40 }: { onClick?: () => 
   return (
     <Link href="/" className="logo" aria-label="UJJAINDIA Technology home" onClick={onClick}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={light ? "/brand/logo-light.png" : "/brand/logo.png"} alt="UJJAINDIA Technology" width={width} height={height} className="logo__img" decoding="async" />
+      <img src={light ? "/brand/logo-light.webp" : "/brand/logo.webp"} alt="UJJAINDIA Technology" width={width} height={height} className="logo__img" decoding="async" />
     </Link>
   );
 }

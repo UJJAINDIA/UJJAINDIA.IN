@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { pageMeta } from "@/lib/seo";
 import { PageHero, SectionHead } from "@/components/PageHero";
 import { PostCard } from "@/components/sections";

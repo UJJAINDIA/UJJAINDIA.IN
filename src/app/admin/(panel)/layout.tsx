@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { FileText, FolderKanban, Image as ImageIcon, LayoutDashboard, LogOut, Tags, ExternalLink } from "lucide-react";
 import { requireAdmin } from "@/lib/admin/session";
 import { logout } from "../actions";

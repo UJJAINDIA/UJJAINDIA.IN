@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { BlogCover } from "./BlogCover";
 
 export function PostCard({ p }: { p: { slug: string; title: string; category: string; excerpt: string; date: string; readMinutes: number; cover?: string | null; industry?: string; keyword?: string } }) {

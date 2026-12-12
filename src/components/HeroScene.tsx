@@ -37,8 +37,13 @@ export function HeroScene() {
 
     // Particles
     const ctx = cv.getContext("2d");
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const count = fine ? 70 : 28;
+    const dpr = Math.min(window.devicePixelRatio || 1, fine ? 2 : 1.5);
+    const count = fine ? 60 : 24;
+    // Theme colour is read once and again only when the admin theme changes, not on every frame
+    const readAccent = () => getComputedStyle(document.documentElement).getPropertyValue("--red-rgb").trim() || "215, 21, 31";
+    let accent = readAccent();
+    const mo = new MutationObserver(() => { accent = readAccent(); });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     let w = 0, h = 0;
     const pts = Array.from({ length: count }, () => ({ x: Math.random(), y: Math.random(), z: Math.random(), vx: (Math.random() - 0.5) * 0.0006, vy: (Math.random() - 0.5) * 0.0006 }));
     const resize = () => {
@@ -58,7 +63,6 @@ export function HeroScene() {
     const draw = () => {
       if (!ctx) return;
       ctx.clearRect(0, 0, w, h);
-      const accent = getComputedStyle(document.documentElement).getPropertyValue("--red-rgb").trim() || "215, 21, 31";
       for (const p of pts) {
         if (!reduce) {
           p.x += p.vx; p.y += p.vy;
@@ -74,17 +78,27 @@ export function HeroScene() {
       }
     };
 
-    function loop() {
-      if (!visible) { raf = 0; return; }
-      cx += (tx - cx) * 0.06;
-      cy += (ty - cy) * 0.06;
-      el!.style.setProperty("--rx", `${(-cy * 10).toFixed(2)}deg`);
-      el!.style.setProperty("--ry", `${(cx * 14).toFixed(2)}deg`);
-      el!.style.setProperty("--px", cx.toFixed(3));
-      el!.style.setProperty("--py", cy.toFixed(3));
-      draw();
+    // About 30 frames a second is plenty for slow drifting dots, and halves the work
+    let last = 0, settled = false;
+    function loop(now: number) {
+      if (!visible || document.hidden) { raf = 0; return; }
       raf = requestAnimationFrame(loop);
+      if (now - last < 32) return;
+      last = now;
+      const moving = Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002;
+      if (moving || !settled) {
+        cx += (tx - cx) * 0.12;
+        cy += (ty - cy) * 0.12;
+        el!.style.setProperty("--rx", `${(-cy * 10).toFixed(2)}deg`);
+        el!.style.setProperty("--ry", `${(cx * 14).toFixed(2)}deg`);
+        el!.style.setProperty("--px", cx.toFixed(3));
+        el!.style.setProperty("--py", cy.toFixed(3));
+        settled = !moving;
+      }
+      draw();
     }
+    const onVis = () => { if (!document.hidden && visible && !raf) raf = requestAnimationFrame(loop); };
+    document.addEventListener("visibilitychange", onVis);
 
     if (reduce) {
       draw();
@@ -103,6 +117,8 @@ export function HeroScene() {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      mo.disconnect();
+      document.removeEventListener("visibilitychange", onVis);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("scroll", onScroll);
       el.removeEventListener("pointerleave", onLeave);

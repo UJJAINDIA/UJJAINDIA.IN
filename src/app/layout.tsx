@@ -4,7 +4,6 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/Floating";
 import { EnquiryModal } from "@/components/EnquiryModal";
-import { Loader } from "@/components/Loader";
 import { Interactions, Cursor } from "@/components/Interactions";
 import { JsonLd } from "@/components/JsonLd";
 import { Pwa } from "@/components/Pwa";
@@ -43,7 +42,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <JsonLd data={organizationLd()} />
-        <Loader />
         <ThemeBar />
         <Header />
         <main id="main" tabIndex={-1}>{children}</main>

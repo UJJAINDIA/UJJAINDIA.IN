@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { db } from "@/lib/db";
 import { toggleProject, deleteProject } from "../../actions";
 import { DangerButton } from "@/components/admin/forms";

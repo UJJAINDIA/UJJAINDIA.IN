@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { PostCard } from "./blog/PostCard";
 export { PostCard };
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";

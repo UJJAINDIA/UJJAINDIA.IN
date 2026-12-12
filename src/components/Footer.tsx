@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 import { site, tel } from "@/data/site";
 import { Logo } from "./Logo";

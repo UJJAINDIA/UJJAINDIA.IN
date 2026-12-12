@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { db } from "@/lib/db";
 import { ProjectForm } from "@/components/admin/forms";
 

@@ -6,7 +6,7 @@ import { posts, getPost, sortedPosts } from "@/data/posts";
 import { PageHero, SectionHead } from "@/components/PageHero";
 import { JsonLd } from "@/components/JsonLd";
 import { PostCard, ServiceCard } from "@/components/sections";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { BlogCover } from "@/components/blog/BlogCover";
 import { FaqList } from "@/components/FaqList";
 import { Icon } from "@/components/Icon";

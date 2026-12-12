@@ -2,7 +2,7 @@
 
 /* Content that the PHP admin panel publishes. Loaded in the browser from the PHP API (api/*.php),
    so the rest of the site can stay plain HTML on any PHP + MySQL host. */
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { marked } from "marked";

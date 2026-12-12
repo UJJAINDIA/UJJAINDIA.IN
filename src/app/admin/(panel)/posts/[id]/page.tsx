@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { PostForm, DangerButton, type PostValues } from "@/components/admin/forms";

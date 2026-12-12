@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { HeroSlider } from "@/components/HeroSlider";
 import { liveProjects } from "@/lib/live";
 import { PHP_MODE } from "@/lib/php";

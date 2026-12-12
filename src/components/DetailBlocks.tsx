@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import type { Feature } from "@/data/details/services";
 import { process } from "@/data/company";
 import { Icon3D, type IconName } from "./Icon";

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { HeroScene } from "./HeroScene";
@@ -104,7 +104,16 @@ export function HeroSlider() {
   }, []);
 
   const [hover, setHover] = useState(false);
-  const running = !paused && !userPaused && !reduce && !hover;
+  // Autoplay starts once the visitor engages with the page (moves, scrolls, touches or types).
+  // The first slide then stays steady while the page loads, which keeps loading smooth.
+  const [engaged, setEngaged] = useState(false);
+  useEffect(() => {
+    const on = () => setEngaged(true);
+    const evs = ["pointermove", "scroll", "touchstart", "keydown", "wheel"] as const;
+    evs.forEach((ev) => window.addEventListener(ev, on, { once: true, passive: true }));
+    return () => evs.forEach((ev) => window.removeEventListener(ev, on));
+  }, []);
+  const running = engaged && !paused && !userPaused && !reduce && !hover;
   useEffect(() => {
     if (!running) return;
     const t = setTimeout(() => go(idx + 1), DURATION);
