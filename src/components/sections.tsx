@@ -221,9 +221,10 @@ export function InsightsSection() {
   );
 }
 
-export function PostCard({ p }: { p: (typeof sortedPosts)[number] }) {
+export function PostCard({ p }: { p: { slug: string; title: string; category: string; excerpt: string; date: string; readMinutes: number; cover?: string | null } }) {
   return (
-    <article className="card card--post">
+    <article className={`card card--post${p.cover ? " card--post-img" : ""}`}>
+      {p.cover && <img className="card--post__img" src={p.cover} alt="" loading="lazy" />}
       <p className="card__meta">{p.category}</p>
       <h3><Link href={`/insights/${p.slug}`} className="stretched">{p.title}</Link></h3>
       <p>{p.excerpt}</p>

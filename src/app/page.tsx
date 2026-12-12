@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { HeroSlider } from "@/components/HeroSlider";
+import { liveProjects } from "@/lib/live";
+
+export const revalidate = 300;
 import { PortfolioGrid } from "@/components/PortfolioGrid";
 import { Testimonials } from "@/components/Testimonials";
 import { ContactSection } from "@/components/ContactSection";
@@ -10,7 +13,8 @@ import {
   PromoBanner, HomeFaqSection,
 } from "@/components/sections";
 
-export default function Home() {
+export default async function Home() {
+  const live = await liveProjects();
   return (
     <>
       <HeroSlider />
@@ -29,7 +33,7 @@ export default function Home() {
       <section className="section" aria-labelledby="work-title">
         <div className="container">
           <SectionHead id="work-title" title="Portfolio and case studies" lede="A look at the kinds of products we design and build." action={<Link href="/portfolio" className="btn btn--ghost">Full portfolio</Link>} />
-          <PortfolioGrid />
+          <PortfolioGrid live={live} limit={6} />
         </div>
       </section>
 

@@ -60,3 +60,27 @@ src/
 ## SEO and accessibility
 
 Per-page titles, descriptions, canonical URLs and Open Graph tags; generated OG image; `sitemap.xml` and `robots.txt`; Organization, BreadcrumbList, Service, BlogPosting and FAQPage structured data. Keyboard-accessible menus, skip link, visible focus, form errors linked to fields, and `prefers-reduced-motion` respected throughout. The 3D hero uses CSS transforms and a small canvas (no WebGL), pauses when off screen, and simplifies on touch devices.
+
+
+## Admin panel
+
+The admin panel lives at `/admin`. It manages blog posts, portfolio projects, categories and images.
+
+1. Create a PostgreSQL database and put its connection string in `DATABASE_URL`. Tables are created on first use.
+2. Run `npm run admin:hash -- "a long, unique password"` and copy the two printed lines into your environment.
+3. Set `ADMIN_EMAIL` to the email you will sign in with.
+4. Restart the server and open `/admin/login`.
+
+Security: passwords are stored only as bcrypt hashes, sessions are signed httpOnly cookies that expire after 8 hours,
+login is rate limited (5 attempts per 15 minutes per IP), every admin page and action re-checks the session,
+uploaded images are type-checked and limited to 4 MB, and article Markdown is sanitised before it is shown.
+
+Published posts appear under `/insights` and published projects under `/portfolio` (and on the home page) straight away.
+The built-in articles and demo projects stay as well; edit `src/data/` to remove them.
+
+## Installable app (PWA)
+
+`src/app/manifest.ts`, `public/sw.js` and `src/app/offline/page.tsx` make the site installable on Android, desktop Chrome/Edge
+and iOS (Safari, Share > Add to Home Screen). Visited pages work offline and other pages show the offline screen.
+The service worker only registers on production builds served over HTTPS (or localhost). If you change caching rules,
+bump `VERSION` in `public/sw.js`.

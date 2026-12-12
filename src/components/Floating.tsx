@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUp, Phone } from "lucide-react";
 import { site, whatsappLink, tel } from "@/data/site";
+import { InstallButton } from "./Pwa";
 
 function WhatsAppGlyph() {
   return (
@@ -23,6 +24,7 @@ export function FloatingActions() {
   }, []);
   return (
     <div className="floating">
+      <InstallButton className="install-pill floating__install" />
       <button
         type="button"
         className={`floating__btn floating__top${show ? " is-visible" : ""}`}

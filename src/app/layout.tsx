@@ -6,6 +6,7 @@ import { FloatingActions } from "@/components/Floating";
 import { Loader } from "@/components/Loader";
 import { Interactions, Cursor } from "@/components/Interactions";
 import { JsonLd } from "@/components/JsonLd";
+import { Pwa } from "@/components/Pwa";
 import { organizationLd } from "@/lib/seo";
 import { site } from "@/data/site";
 import "./globals.css";
@@ -22,9 +23,11 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: site.name, locale: "en_IN", url: site.url, title: `${site.name} | ${site.tagline}`, description: site.description },
   twitter: { card: "summary_large_image", title: `${site.name} | ${site.tagline}`, description: site.description },
   robots: { index: true, follow: true },
+  appleWebApp: { capable: true, title: site.name, statusBarStyle: "default" },
+  formatDetection: { telephone: true },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#d7151f", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -38,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <FloatingActions />
         <Interactions />
         <Cursor />
+        <Pwa />
       </body>
     </html>
   );

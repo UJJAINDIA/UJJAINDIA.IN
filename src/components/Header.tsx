@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Mail, MapPin, Menu, Phone, X } from "lucide-react";
 import { nav, site, tel, whatsappLink } from "@/data/site";
 import { WhatsAppGlyph } from "./Floating";
+import { InstallButton } from "./Pwa";
 import type { IconName } from "./Icon";
 import { services, serviceGroups } from "@/data/services";
 import { solutions } from "@/data/solutions";
@@ -301,6 +302,7 @@ export function Header() {
             <Link href="/contact#enquiry" className="btn btn--outline-light btn--sm">Let&apos;s talk</Link>
           </div>
         </div>
+        <InstallButton className="install-pill drawer__install" label="Install the UJJAINDIA app" />
         <address className="drawer__addr">
           <MapPin size={16} aria-hidden="true" />
           <span>{site.address}</span>
