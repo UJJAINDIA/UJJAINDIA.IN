@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         set_setting('banner_text', post('banner_text', 200));
         set_setting('banner_label', post('banner_label', 40));
         set_setting('banner_link', $link);
-        redirect('/admin/appearance.php', 'Theme saved. The website shows it within a minute.');
+        redirect('/admin/appearance.php', 'Theme saved. Refresh the website to see it.');
     }
 }
 $cur = setting('theme', 'red');

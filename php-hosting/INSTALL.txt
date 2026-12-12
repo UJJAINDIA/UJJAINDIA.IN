@@ -7,7 +7,7 @@ No npm, Node.js or Docker needed. Works on normal shared hosting
 What is in this zip
 -------------------
   public_html/     The complete website + admin panel. Upload everything inside it.
-    admin/         Admin panel (blog posts, portfolio, categories, images, messages)
+    admin/         Admin panel (blog posts, portfolio, categories, images, messages, theme)
     api/           Small PHP files that serve blog/portfolio data and the contact form
     config.php     Your settings (database login, install key, contact email)
     uploads/       Images you upload in the admin panel are stored here
@@ -64,6 +64,11 @@ USING THE ADMIN PANEL
   Categories   Add, rename or delete blog and portfolio categories.
   Images       Upload images and copy their address to use inside articles.
   Messages     Every contact form enquiry is saved here (and also emailed to you).
+  Appearance   Change the colour theme of the whole website: White and Red,
+               White and Green, White and Pink, White and Orange, or the festival
+               themes New Year, Holi and Black Friday. You can also switch on an
+               announcement banner (greeting or offer) with a button link.
+               The website shows the change straight away.
   Account      Change your admin email or password.
 
   Article text uses simple formatting (Markdown):
@@ -102,3 +107,11 @@ TROUBLESHOOTING
                                     are directly inside public_html.
   Nginx hosting (no .htaccess)      Ask your host to block /config.php, /inc/ and
                                     PHP execution in /uploads/.
+
+
+UPDATING FROM AN EARLIER VERSION
+--------------------------------
+  Upload the new public_html files over the old ones, but keep your own
+  config.php and the uploads/ folder. No database changes are needed: the
+  settings table for themes is created automatically the first time you
+  open Admin > Appearance.

@@ -265,10 +265,10 @@ main:focus { outline: none; }
 .cube__f { position: absolute; inset: 0; background: var(--red); border: 1px solid rgba(255,255,255,.25); }
 .cube__f--f { transform: translateZ(calc(var(--c) / 2)); }
 .cube__f--b { transform: rotateY(180deg) translateZ(calc(var(--c) / 2)); background: var(--red-deep); }
-.cube__f--l { transform: rotateY(-90deg) translateZ(calc(var(--c) / 2)); background: #b8121b; }
-.cube__f--r { transform: rotateY(90deg) translateZ(calc(var(--c) / 2)); background: #e83a42; }
+.cube__f--l { transform: rotateY(-90deg) translateZ(calc(var(--c) / 2)); background: color-mix(in srgb, var(--red) 82%, #000); }
+.cube__f--r { transform: rotateY(90deg) translateZ(calc(var(--c) / 2)); background: color-mix(in srgb, var(--red) 80%, #fff); }
 .cube__f--t { transform: rotateX(90deg) translateZ(calc(var(--c) / 2)); background: var(--red-bright); }
-.cube__f--d { transform: rotateX(-90deg) translateZ(calc(var(--c) / 2)); background: #8c0c13; }
+.cube__f--d { transform: rotateX(-90deg) translateZ(calc(var(--c) / 2)); background: var(--red-dark); }
 .solid--c { right: 6%; top: 16%; transform: translateZ(60px) translate(calc(var(--px) * -10px), calc(var(--py) * -10px)); }
 .solid--c span { display: block; width: calc(var(--S) * 0.16); height: calc(var(--S) * 0.16); border-radius: 50%; border: calc(var(--S) * 0.028) solid var(--red); transform: rotateX(62deg) rotateY(-14deg); box-shadow: var(--shadow-red); }
 .solid--d { left: 14%; bottom: 18%; transform: translateZ(90px) translate(calc(var(--px) * -14px), calc(var(--py) * -14px)); }
