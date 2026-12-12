@@ -748,7 +748,7 @@ body:has(.cta) .site-footer__grid { padding-top: 0; }
   .site-footer__cta .btn-row .btn, .site-footer__cta .btn-row .magnetic { width: 100%; }
 }
 
-@media (max-width: 1540px) and (min-width: 1341px) { .site-header__actions .btn--ghost { display: none; } }
+@media (max-width: 1599px) and (min-width: 1341px) { .site-header__actions .btn--ghost { display: none; } }
 
 /* ---------- Hero slider ---------- */
 .hslider { display: grid; grid-template-rows: 1fr auto; align-items: stretch; padding-bottom: 28px; isolation: isolate; }
@@ -1258,3 +1258,9 @@ body:has(.admin) main { padding: 0; }
 }
 @media (min-width: 720px) and (max-width: 1080px) { .related { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .industry-tile { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px; } }
+
+/* ---------- Large desktop screens: use the full width ---------- */
+@media (min-width: 1600px) { :root { --container: 1500px; } }
+@media (min-width: 1900px) { :root { --container: 1720px; } html { font-size: 106.25%; } }
+@media (min-width: 2300px) { :root { --container: 2040px; --header-h: 84px; } html { font-size: 118.75%; } .logo__img { height: 50px; } .site-header__bar { height: 76px; } }
+@media (min-width: 3000px) { :root { --container: 2600px; } html { font-size: 137.5%; } }
