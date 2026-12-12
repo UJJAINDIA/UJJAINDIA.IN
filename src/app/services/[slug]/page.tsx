@@ -46,7 +46,7 @@ export default async function ServicePage({ params }: Props) {
             )}
           </div>
           <aside className="detail__aside glass">
-            <h2>Discuss {s.title.toLowerCase()}</h2>
+            <h2>Discuss your project</h2>
             <p>Tell us what you need. We&apos;ll reply within one business day with next steps and a rough estimate.</p>
             <Link href="/contact?intent=quote#enquiry" className="btn btn--red">Get a quote</Link>
             <Link href="/portfolio" className="btn btn--ghost" style={{ marginTop: 10 }}>See our work</Link>

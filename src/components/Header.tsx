@@ -118,6 +118,7 @@ export function Header() {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
+    <>
     <header className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " has-mega" : ""}`}>
       <a href="#main" className="skip-link">Skip to content</a>
       <div className="site-header__bar container">
@@ -175,6 +176,7 @@ export function Header() {
           </button>
         </div>
       </div>
+    </header>
 
       <div className={`drawer-scrim${drawer ? " is-open" : ""}`} onClick={() => setDrawer(false)} aria-hidden="true" />
       <div
@@ -226,6 +228,6 @@ export function Header() {
           <Link href="/contact#enquiry" className="btn btn--red">Let&apos;s talk</Link>
         </div>
       </div>
-    </header>
+    </>
   );
 }
