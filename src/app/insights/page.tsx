@@ -2,13 +2,14 @@ import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { PostCard } from "@/components/sections";
 import { sortedPosts, postCategories } from "@/data/posts";
+import { PageArt } from "@/components/PageArt";
 
 export const metadata = pageMeta({ title: "Insights and blog", path: "/insights", description: "Articles on artificial intelligence, software development, cloud computing, business automation, technology trends and digital transformation." });
 
 export default function InsightsPage() {
   return (
     <>
-      <PageHero crumbs={[{ name: "Insights", path: "/insights" }]} title="Insights" lede="Practical guidance for business leaders making technology decisions.">
+      <PageHero crumbs={[{ name: "Insights", path: "/insights" }]} title="Insights" lede="Practical guidance for business leaders making technology decisions." aside={<PageArt seed="insights" icon="pen" labels={["Guides", "AI", "Cloud"]} variant="industry" />}>
         <ul className="chips" style={{ marginTop: 28 }} aria-label="Topics">
           {postCategories.map((c) => <li key={c}><a href={`#${c.toLowerCase().replace(/[^a-z]+/g, "-")}`}>{c}</a></li>)}
         </ul>

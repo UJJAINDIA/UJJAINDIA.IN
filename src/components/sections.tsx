@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { stats, statsAreVerified } from "@/data/site";
+import { stats, statsAreVerified, site, tel } from "@/data/site";
+import { faqs } from "@/data/faqs";
+import { FaqList } from "./FaqList";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { about, process, reasons } from "@/data/company";
 import { services } from "@/data/services";
 import { industries } from "@/data/industries";
 import { solutions } from "@/data/solutions";
 import { techGroups } from "@/data/technologies";
 import { sortedPosts } from "@/data/posts";
-import { Icon, Icon3D } from "./Icon";
+import { Icon, Icon3D, type IconName } from "./Icon";
 import { TechLogo } from "./TechLogo";
 import { Counter } from "./Counter";
 import { Reveal } from "./Reveal";
@@ -324,6 +327,78 @@ export function EngagementSection() {
               </div>
             </div>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function PromoBanner() {
+  const items: { icon: IconName; title: string; text: string }[] = [
+    { icon: "headset", title: "Free first consultation", text: "A 30-minute call with a senior engineer to talk through your idea or problem." },
+    { icon: "receipt", title: "Written estimate", text: "After discovery you get scope, timeline and cost in writing, with assumptions spelled out." },
+    { icon: "shield", title: "NDA on request", text: "We sign a non-disclosure agreement before you share anything sensitive." },
+  ];
+  return (
+    <section className="promo" aria-labelledby="promo-title">
+      <div className="container promo__inner">
+        <div className="promo__head">
+          <Split as="h2" id="promo-title" text="Starting a project with us is simple." />
+          <Link href="/contact?intent=consultation#enquiry" className="btn btn--white">Book a free consultation</Link>
+        </div>
+        <ul className="promo__list">
+          {items.map((it, i) => (
+            <Reveal as="li" key={it.title} delay={i * 80} className="promo__item">
+              <Icon3D name={it.icon} size="sm" />
+              <div>
+                <h3>{it.title}</h3>
+                <p>{it.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function HomeFaqSection() {
+  return (
+    <section className="section" aria-labelledby="hfaq-title">
+      <div className="container hfaq">
+        <div>
+          <SectionHead id="hfaq-title" title="Questions clients ask before they start" lede="Costs, timelines, code ownership and support, answered plainly." />
+          <Link href="/faqs" className="btn btn--ghost">All questions</Link>
+        </div>
+        <FaqList items={faqs.slice(0, 5)} />
+      </div>
+    </section>
+  );
+}
+
+export function OfficeBand() {
+  return (
+    <section className="office" aria-labelledby="office-title">
+      <div className="container office__inner">
+        <div className="office__art" aria-hidden="true">
+          <div className="office__map">
+            {Array.from({ length: 6 }, (_, i) => <i key={i} className="office__road" style={{ ["--i" as string]: i }} />)}
+            <span className="office__pin"><MapPin size={26} /></span>
+            <span className="office__pulse" />
+          </div>
+        </div>
+        <div className="office__copy">
+          <p className="office__eyebrow">Our office</p>
+          <h2 id="office-title">Visit us in Pune</h2>
+          <address>{site.address}</address>
+          <ul className="office__lines">
+            {site.phones.map((p) => <li key={p}><Phone size={16} aria-hidden="true" /><a href={tel(p)}>{p}</a></li>)}
+            {site.emails.map((e) => <li key={e}><Mail size={16} aria-hidden="true" /><a href={`mailto:${e}`}>{e}</a></li>)}
+          </ul>
+          <div className="btn-row">
+            <a href={site.mapLink} className="btn btn--red" target="_blank" rel="noopener noreferrer">Get directions</a>
+            <Link href="/contact#enquiry" className="btn btn--ghost">Send an enquiry</Link>
+          </div>
         </div>
       </div>
     </section>

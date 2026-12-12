@@ -2,14 +2,15 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/data/site";
 import { PageHero } from "@/components/PageHero";
-import { CheckList } from "@/components/sections";
+import { CheckList, OfficeBand } from "@/components/sections";
+import { PageArt } from "@/components/PageArt";
 
 export const metadata = pageMeta({ title: "Careers", path: "/careers", description: "Build meaningful software with UJJAINDIA. See how we work and how to apply." });
 
 export default function CareersPage() {
   return (
     <>
-      <PageHero crumbs={[{ name: "About", path: "/about" }, { name: "Careers", path: "/careers" }]} title="Build software that businesses rely on" lede="We look for engineers, designers and problem-solvers who care about craft and about the people who use what they build." />
+      <PageHero crumbs={[{ name: "About", path: "/about" }, { name: "Careers", path: "/careers" }]} title="Build software that businesses rely on" lede="We look for engineers, designers and problem-solvers who care about craft and about the people who use what they build."  aside={<PageArt seed="careers" icon="briefcase" labels={["Engineering", "Design", "Pune office"]} variant="industry" />} />
       <section className="section" style={{ paddingTop: 24 }}>
         <div className="container detail">
           <div>
@@ -27,6 +28,7 @@ export default function CareersPage() {
           </aside>
         </div>
       </section>
+      <OfficeBand />
     </>
   );
 }

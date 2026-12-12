@@ -1,38 +1,19 @@
 import Link from "next/link";
-import { HeroScene } from "@/components/HeroScene";
-import { Magnetic } from "@/components/Magnetic";
+import { HeroSlider } from "@/components/HeroSlider";
 import { PortfolioGrid } from "@/components/PortfolioGrid";
 import { Testimonials } from "@/components/Testimonials";
 import { ContactSection } from "@/components/ContactSection";
 import { SectionHead } from "@/components/PageHero";
-import { Split } from "@/components/Split";
 import {
   Stats, AboutSection, ServicesSection, IndustriesSection, TechSection, SolutionsSection,
   ProcessSection, WhySection, InsightsSection, CtaSection, TechMarquee, EngagementSection,
+  PromoBanner, HomeFaqSection,
 } from "@/components/sections";
 
 export default function Home() {
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="container hero__grid">
-          <div className="hero__copy">
-            <p className="hero__tag">Engineering Tomorrow. Building Digital Excellence.</p>
-            <Split as="h1" id="hero-title" className="hero__title" text="Transforming Ideas Into Powerful Digital Solutions." />
-            <p className="hero__lede">
-              We engineer intelligent software, scalable digital platforms and next-generation technology solutions that help businesses innovate, automate and grow.
-            </p>
-            <div className="btn-row">
-              <Magnetic><Link href="/services" className="btn btn--red btn--lg">Explore our services</Link></Magnetic>
-              <Link href="/contact?intent=project#enquiry" className="btn btn--ghost btn--lg">Start your project</Link>
-            </div>
-          </div>
-          <HeroScene />
-        </div>
-        <a href="#overview" className="scroll-cue" aria-label="Scroll to the next section">
-          <span className="scroll-cue__track" aria-hidden="true"><span /></span>
-        </a>
-      </section>
+      <HeroSlider />
 
       <div id="overview" />
       <Stats />
@@ -42,6 +23,7 @@ export default function Home() {
       <IndustriesSection />
       <TechSection />
       <SolutionsSection />
+      <PromoBanner />
       <ProcessSection />
 
       <section className="section" aria-labelledby="work-title">
@@ -55,6 +37,7 @@ export default function Home() {
       <EngagementSection />
       <Testimonials />
       <InsightsSection />
+      <HomeFaqSection />
       <CtaSection />
       <ContactSection />
     </>

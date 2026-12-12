@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
-import { nav } from "@/data/site";
+import { ChevronDown, Mail, MapPin, Menu, Phone, X } from "lucide-react";
+import { nav, site, tel, whatsappLink } from "@/data/site";
+import { WhatsAppGlyph } from "./Floating";
+import type { IconName } from "./Icon";
 import { services, serviceGroups } from "@/data/services";
 import { solutions } from "@/data/solutions";
 import { industries } from "@/data/industries";
@@ -13,6 +15,11 @@ import { Logo } from "./Logo";
 import { Magnetic } from "./Magnetic";
 
 type MegaKey = "services" | "solutions" | "industries";
+
+const navIcons: Record<string, IconName> = {
+  "/": "sparkles", "/about": "users", "/services": "layers", "/solutions": "boxes", "/industries": "building",
+  "/technologies": "cpu", "/portfolio": "briefcase", "/insights": "pen", "/contact": "headset",
+};
 
 function MegaPanel({ kind, onNavigate }: { kind: MegaKey; onNavigate: () => void }) {
   if (kind === "services") {
@@ -95,6 +102,7 @@ export function Header() {
   };
   const toActive = () => moveTo(listRef.current?.querySelector<HTMLElement>("li.is-current") ?? null);
   const drawerRef = useRef<HTMLDivElement>(null);
+  const wa = whatsappLink();
 
   useEffect(() => {
     const onScroll = () => {
@@ -121,6 +129,10 @@ export function Header() {
 
   useEffect(() => {
     document.body.style.overflow = drawer ? "hidden" : "";
+    if (drawer) {
+      const cur = nav.find((n) => n.mega && pathname.startsWith(n.href));
+      setExpanded(cur?.mega ?? null);
+    }
     if (drawer) drawerRef.current?.querySelector<HTMLElement>("a,button")?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -223,44 +235,76 @@ export function Header() {
         inert={!drawer}
       >
         <div className="drawer__top">
+          <span className="drawer__glow" aria-hidden="true" />
           <Logo onClick={() => setDrawer(false)} />
           <button type="button" className="hamburger" aria-label="Close menu" onClick={() => setDrawer(false)}>
             <X size={22} aria-hidden="true" />
           </button>
         </div>
+        <p className="drawer__eyebrow">Menu</p>
         <ul className="drawer__list">
-          {nav.map((item, idx) => (
-            <li key={item.href} style={{ ["--i" as string]: idx }}>
-              {item.mega ? (
-                <>
-                  <button
-                    type="button"
-                    className="drawer__item"
-                    aria-expanded={expanded === item.mega}
-                    onClick={() => setExpanded(expanded === item.mega ? null : item.mega!)}
-                  >
-                    {item.label}
-                    <ChevronDown size={18} aria-hidden="true" />
-                  </button>
-                  {expanded === item.mega && (
-                    <ul className="drawer__sub">
-                      <li><Link href={item.href}>All {item.label.toLowerCase()}</Link></li>
-                      {(item.mega === "services" ? services : item.mega === "solutions" ? solutions : industries).map((x) => (
-                        <li key={x.slug}><Link href={`${item.href}/${x.slug}`}>{x.title}</Link></li>
-                      ))}
-                    </ul>
-                  )}
-                </>
-              ) : (
-                <Link href={item.href} className="drawer__item">{item.label}</Link>
-              )}
-            </li>
-          ))}
+          {nav.map((item, idx) => {
+            const active = isActive(item.href);
+            const glyph = navIcons[item.href] ?? "compass";
+            return (
+              <li key={item.href} style={{ ["--i" as string]: idx }} className={active ? "is-current" : undefined}>
+                {item.mega ? (
+                  <>
+                    <button
+                      type="button"
+                      className="drawer__item"
+                      aria-expanded={expanded === item.mega}
+                      aria-controls={`drawer-${item.mega}`}
+                      onClick={() => setExpanded(expanded === item.mega ? null : item.mega!)}
+                    >
+                      <span className="drawer__ico"><Icon name={glyph} size={18} /></span>
+                      <span className="drawer__label">{item.label}</span>
+                      <span className="drawer__count">{item.mega === "services" ? services.length : item.mega === "solutions" ? solutions.length : industries.length}</span>
+                      <ChevronDown className="drawer__chev" size={18} aria-hidden="true" />
+                    </button>
+                    <div id={`drawer-${item.mega}`} className={`drawer__panel${expanded === item.mega ? " is-open" : ""}`}>
+                      <div className="drawer__panel-inner" inert={expanded !== item.mega}>
+                        <ul className={`drawer__sub${item.mega === "industries" ? " drawer__sub--grid" : ""}`}>
+                          {(item.mega === "services" ? services : item.mega === "solutions" ? solutions : industries).map((x) => (
+                            <li key={x.slug}>
+                              <Link href={`${item.href}/${x.slug}`} className={pathname === `${item.href}/${x.slug}` ? "is-active" : undefined}>
+                                <Icon name={x.icon} size={16} />
+                                <span>{x.title}</span>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                        <Link href={item.href} className="drawer__all">View all {item.label.toLowerCase()}</Link>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <Link href={item.href} className="drawer__item" aria-current={active ? "page" : undefined}>
+                    <span className="drawer__ico"><Icon name={glyph} size={18} /></span>
+                    <span className="drawer__label">{item.label}</span>
+                  </Link>
+                )}
+              </li>
+            );
+          })}
         </ul>
-        <div className="drawer__actions">
-          <Link href="/contact?intent=quote#enquiry" className="btn btn--ghost">Get a quote</Link>
-          <Link href="/contact#enquiry" className="btn btn--red">Let&apos;s talk</Link>
+        <div className="drawer__quick">
+          <a href={tel(site.phones[0])} className="drawer__q"><Phone size={18} aria-hidden="true" /><span>Call</span></a>
+          {wa && <a href={wa} className="drawer__q drawer__q--wa" target="_blank" rel="noopener noreferrer"><WhatsAppGlyph /><span>WhatsApp</span></a>}
+          <a href={`mailto:${site.email}`} className="drawer__q"><Mail size={18} aria-hidden="true" /><span>Email</span></a>
         </div>
+        <div className="drawer__card">
+          <strong>Have a project in mind?</strong>
+          <p>Talk to a senior engineer. We reply within one business day.</p>
+          <div className="drawer__actions">
+            <Link href="/contact?intent=quote#enquiry" className="btn btn--white btn--sm">Get a quote</Link>
+            <Link href="/contact#enquiry" className="btn btn--outline-light btn--sm">Let&apos;s talk</Link>
+          </div>
+        </div>
+        <address className="drawer__addr">
+          <MapPin size={16} aria-hidden="true" />
+          <span>{site.address}</span>
+        </address>
       </div>
     </>
   );
