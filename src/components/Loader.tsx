@@ -7,13 +7,18 @@ import { LogoMark } from "./Logo";
 export function Loader() {
   const [state, setState] = useState<"show" | "leaving" | "gone">("show");
   useEffect(() => {
-    const seen = sessionStorage.getItem("uj-intro");
+    let seen: string | null = "1";
+    try {
+      seen = sessionStorage.getItem("uj-intro");
+      sessionStorage.setItem("uj-intro", "1");
+    } catch {
+      /* storage unavailable: skip the intro */
+    }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (seen || reduce) {
       setState("gone");
       return;
     }
-    sessionStorage.setItem("uj-intro", "1");
     const t1 = setTimeout(() => setState("leaving"), 900);
     const t2 = setTimeout(() => setState("gone"), 1500);
     return () => {
