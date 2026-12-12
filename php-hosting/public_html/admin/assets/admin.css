@@ -277,7 +277,27 @@ td a:hover { color: var(--red); }
 .vc-item__actions { flex-wrap: wrap; justify-content: flex-start; padding-top: 12px; border-top: 1px solid var(--line); }
 .admin-toast { position: fixed; left: 50%; bottom: 24px; z-index: 90; margin: 0; padding: 12px 18px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
 .admin-toast.show { opacity: 1; transform: translate(-50%, 0); }
-@media (max-width: 1100px) { .vc-editor { grid-template-columns: 1fr; } .vc-side { position: static; order: -1; } .vc-preview .vc { max-width: 420px; } }
+@media (max-width: 1100px) {
+  .vc-editor { grid-template-columns: 1fr; }
+  .vc-side { display: contents; }
+  .vc-preview { order: -1; margin-bottom: 0; }
+  .vc-preview .vc { max-width: 420px; }
+  .vc-editor .editor__main { order: 0; }
+  .vc-share { order: 2; }
+  /* Save stays reachable at the bottom of the screen while editing on phones and tablets */
+  .vc-side > .card:has(.btn--block) { order: 1; position: sticky; bottom: 0; z-index: 5; margin: 0 -4px; padding: 14px 18px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 14px; box-shadow: 0 -10px 30px -12px rgba(18,19,24,.25); }
+  .vc-side > .card:has(.btn--block) .hint { display: none; }
+  .vc-side > .card:has(.btn--block) .btn--block { width: auto; margin: 0; }
+}
 @media (max-width: 640px) { .vc-share__btns { grid-template-columns: 1fr; } }
 .vc-item__actions { gap: 8px; }
 .vc-item__actions a, .vc-item__actions .link { text-decoration: none; font: 700 14px/1 var(--font); color: var(--red); }
+.ctheme-group { margin: 18px 0 10px; font: 700 13px/1.2 var(--font); color: var(--muted); }
+.ctheme-group:first-of-type { margin-top: 4px; }
+.ctheme__swatch.ct-glass { background: radial-gradient(70% 90% at 20% 20%, #5b3cff, transparent 70%), radial-gradient(70% 90% at 90% 60%, #00b3ff, transparent 70%), #14154a; }
+.ctheme__swatch.ct-blueprint { background: linear-gradient(rgba(255,255,255,.18) 1px, transparent 1px) 0 0 / 10px 10px, linear-gradient(90deg, rgba(255,255,255,.18) 1px, transparent 1px) 0 0 / 10px 10px, #0b3d91; }
+.ctheme__swatch.ct-circuit { background: linear-gradient(90deg, transparent 60%, #2bd18b 60% 62%, transparent 62%) 0 0 / 100% 40% no-repeat, radial-gradient(circle at 61% 40%, #d9a35b 0 4px, transparent 5px), #06281f; }
+.ctheme__swatch.ct-neon { box-shadow: inset 0 0 0 1.5px #ff2ea6, inset 0 0 14px rgba(34,230,255,.5); }
+.ctheme__swatch.ct-terminal::before { content: ""; position: absolute; left: 8px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: #ff5f57; box-shadow: 9px 0 #febc2e, 18px 0 #28c840; }
+.ctheme__swatch.ct-hologram { background: linear-gradient(115deg, #f4f6fb 20%, #ffc4ea 40%, #c4d8ff 50%, #b9f6ea 60%, #fff3c4 70%, #f4f6fb 85%); }
+.ctheme__swatch.ct-carbon { background: repeating-linear-gradient(45deg, #1b1c1e 0 4px, #121314 4px 8px); }

@@ -2,7 +2,7 @@ UJJAINDIA WEBSITE - PHP + MySQL VERSION
 =======================================
 
 No npm, Node.js or Docker needed. Works on normal shared hosting
-(cPanel, Hostinger, GoDaddy, Bluehost, etc.) with PHP 8.0+ and MySQL 5.7+ / MariaDB.
+(cPanel, Hostinger, GoDaddy, Bluehost, etc.) with PHP 7.4+ (8.x recommended) and MySQL 5.7+ / MariaDB.
 
 What is in this zip
 -------------------
@@ -71,8 +71,11 @@ USING THE ADMIN PANEL
                The website shows the change straight away.
   Visiting cards  Make a digital visiting card for each team member: name, job
                title, photo, mobile, WhatsApp, email, website, address, short
-               "about" text and social links, with 8 card themes (Classic Red,
-               Midnight, Black Gold, Ocean Blue, Emerald, Rose, Minimal, Aurora).
+               "about" text and social links, with 16 card themes:
+               Technology: Circuit Board, Neon Cyber, Frosted Glass, Code Rain,
+               Hologram, Blueprint, Carbon Fibre, Developer Terminal.
+               Business: Classic Red, Midnight, Black Gold, Ocean Blue, Emerald,
+               Rose, Minimal, Aurora.
                Each card gets its own page, for example
                  https://ujjaindia.in/card/rahul-sharma/
                with a 3D card that flips to a QR code, Call, WhatsApp and Email

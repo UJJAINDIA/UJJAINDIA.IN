@@ -47,7 +47,7 @@
 
   // Theme
   form.querySelectorAll('[data-theme-pick]').forEach(function (r) {
-    r.addEventListener('change', function () { card.className = card.className.replace(/\bct-[a-z]+/, 'ct-' + r.value); });
+    r.addEventListener('change', function () { card.className = card.className.replace(/\bct-[a-z]+/, 'ct-' + r.value); card.classList.toggle('vc--dark', r.dataset.dark === '1'); });
   });
 
   // Photo preview (read locally, nothing is uploaded until Save)

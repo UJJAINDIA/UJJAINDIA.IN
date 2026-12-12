@@ -61,7 +61,7 @@ $base = preg_replace('~[^/]+/$~', '', card_url('x'));
 $photo = media_url($c['photo_id']);
 $waSame = $c['whatsapp'] !== '' && $c['whatsapp'] === $c['phone'];
 
-head($id ? 'Edit visiting card' : 'New visiting card', 'cards', true, ['/card/assets/card.css?v=1']); ?>
+head($id ? 'Edit visiting card' : 'New visiting card', 'cards', true, ['/card/assets/card.css?v=2']); ?>
 <div class="page-head"><h1><?= $id ? 'Edit visiting card' : 'New digital visiting card' ?></h1><a href="/admin/cards.php">Back to all cards</a></div>
 <?php if ($errors): ?><p class="error" role="alert">Please fix the <?= count($errors) === 1 ? 'highlighted field' : count($errors) . ' highlighted fields' ?> below.</p><?php endif ?>
 <form method="post" enctype="multipart/form-data" class="editor vc-editor" data-card-form data-base="<?= e($base) ?>"><?= csrf_field() ?>
@@ -115,16 +115,19 @@ head($id ? 'Edit visiting card' : 'New visiting card', 'cards', true, ['/card/as
   <section class="card">
     <h2>Card theme</h2>
     <p class="hint">Changes the card and the colours of its page. The preview updates as you pick.</p>
-    <div class="ctheme-grid" role="radiogroup" aria-label="Card theme">
-    <?php foreach (CARD_THEMES as $k => $t): ?>
+    <?php foreach (['Technology', 'Business'] as $group): ?>
+    <h3 class="ctheme-group"><?= e($group) ?></h3>
+    <div class="ctheme-grid" role="radiogroup" aria-label="<?= e($group) ?> card themes">
+    <?php foreach (CARD_THEMES as $k => $t): if ($t['group'] !== $group) continue; ?>
       <label class="ctheme">
-        <input type="radio" name="theme" value="<?= e($k) ?>" <?= $k === $c['theme'] ? 'checked' : '' ?> data-theme-pick>
+        <input type="radio" name="theme" value="<?= e($k) ?>" <?= $k === $c['theme'] ? 'checked' : '' ?> data-theme-pick data-dark="<?= $t['dark'] ? '1' : '0' ?>">
         <span class="ctheme__swatch ct-<?= e($k) ?>" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="ctheme__name"><?= e($t['name']) ?></span>
         <span class="ctheme__note"><?= e($t['note']) ?></span>
       </label>
     <?php endforeach ?>
     </div>
+    <?php endforeach ?>
   </section>
 </div>
 
@@ -154,4 +157,4 @@ head($id ? 'Edit visiting card' : 'New visiting card', 'cards', true, ['/card/as
   <?php endif ?>
 </aside>
 </form>
-<?php foot(['/card/assets/qrcode.js', '/card/assets/card.js?v=1', '/admin/assets/cards.js?v=1']);
+<?php foot(['/card/assets/qrcode.js', '/card/assets/card.js?v=1', '/admin/assets/cards.js?v=2']);

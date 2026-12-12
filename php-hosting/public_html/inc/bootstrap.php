@@ -1,6 +1,11 @@
 <?php
 /* Shared setup for the PHP API and admin panel. */
 define('UJJ', 1);
+
+/* PHP 7.4 hosting: small stand-ins for PHP 8 string helpers used by the admin and cards. */
+if (!function_exists('str_starts_with')) { function str_starts_with(string $h, string $n): bool { return $n === '' || strncmp($h, $n, strlen($n)) === 0; } }
+if (!function_exists('str_ends_with')) { function str_ends_with(string $h, string $n): bool { return $n === '' || substr($h, -strlen($n)) === $n; } }
+if (!function_exists('str_contains')) { function str_contains(string $h, string $n): bool { return $n === '' || strpos($h, $n) !== false; } }
 error_reporting(E_ALL);
 ini_set('display_errors', '0');
 date_default_timezone_set('Asia/Kolkata');

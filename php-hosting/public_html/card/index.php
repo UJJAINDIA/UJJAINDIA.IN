@@ -19,7 +19,7 @@ if (preg_match('/^[a-z0-9-]{1,120}$/', $slug)) {
 if (!$c) {
     http_response_code(404);
     header('Cache-Control: no-store'); ?>
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Card not found | UJJAINDIA</title><link rel="stylesheet" href="/card/assets/card.css?v=1"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Card not found | UJJAINDIA</title><link rel="stylesheet" href="/card/assets/card.css?v=2"></head>
 <body class="cp ct-classic"><main class="cp__wrap cp__missing"><img src="/brand/logo.png" alt="UJJAINDIA" width="180"><h1>This card is not available</h1><p>The link may be mistyped, or the card was removed.</p><a class="cp__btn cp__btn--primary" href="/">Go to the UJJAINDIA website</a></main></body></html>
 <?php exit;
 }
@@ -62,7 +62,7 @@ if ($c['phone']) $actions[] = ['tel:' . $c['phone'], 'phone', 'Call'];
 if ($c['whatsapp']) $actions[] = ['https://wa.me/' . wa_number($c['whatsapp']) . '?text=' . $waText, 'whatsapp', 'WhatsApp'];
 if ($c['email']) $actions[] = ['mailto:' . $c['email'], 'mail', 'Email'];
 if ($c['website']) $actions[] = [$c['website'], 'globe', 'Website'];
-$theme = isset(CARD_THEMES[$c['theme']]) ? $c['theme'] : 'classic';
+$theme = card_theme((string)$c['theme']);
 ?><!doctype html>
 <html lang="en">
 <head>
@@ -80,7 +80,7 @@ $theme = isset(CARD_THEMES[$c['theme']]) ? $c['theme'] : 'classic';
 <meta name="theme-color" content="<?= e(CARD_THEMES[$theme]['sw'][0]) ?>">
 <link rel="icon" href="/icon.png">
 <link rel="preload" href="/card/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/card/assets/card.css?v=1">
+<link rel="stylesheet" href="/card/assets/card.css?v=2">
 <script type="application/ld+json"><?= json_encode(array_filter([
     '@context' => 'https://schema.org', '@type' => 'Person', 'name' => $c['name'], 'jobTitle' => $c['role'] ?: null,
     'worksFor' => $c['company'] ? ['@type' => 'Organization', 'name' => $c['company']] : null,
@@ -88,7 +88,7 @@ $theme = isset(CARD_THEMES[$c['theme']]) ? $c['theme'] : 'classic';
     'image' => $photo ? site_base() . $photo : null, 'sameAs' => array_values($social) ?: null,
 ]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
 </head>
-<body class="cp ct-<?= e($theme) ?>">
+<body class="cp ct-<?= e($theme) ?><?= card_dark($theme) ? ' cp--dark' : '' ?>">
 <span class="cp__glow" aria-hidden="true"></span>
 <main class="cp__wrap">
   <h1 class="sr-only"><?= e($c['name']) ?><?= $headline ? ', ' . e($headline) : '' ?></h1>

@@ -4,15 +4,25 @@ if (!defined('UJJ')) exit;
 
 /* Keys must match .ct-<key> rules in /card/assets/card.css. sw = swatches shown in the admin picker. */
 const CARD_THEMES = [
-    'classic'  => ['name' => 'Classic Red',   'note' => 'White card with the UJJAINDIA red.',   'sw' => ['#ffffff', '#d7151f', '#16181d']],
-    'midnight' => ['name' => 'Midnight',      'note' => 'Black card with red light.',           'sw' => ['#0f1013', '#ff3b45', '#ffffff']],
-    'gold'     => ['name' => 'Black Gold',    'note' => 'Luxury black with gold foil.',         'sw' => ['#111111', '#d4a944', '#f6e7c1']],
-    'ocean'    => ['name' => 'Ocean Blue',    'note' => 'Deep navy and sky blue.',              'sw' => ['#0c1f3f', '#2f8cff', '#e8f2ff']],
-    'emerald'  => ['name' => 'Emerald',       'note' => 'Forest green and mint.',               'sw' => ['#0d3b2e', '#21b77a', '#e6f7ef']],
-    'rose'     => ['name' => 'Rose',          'note' => 'Soft blush with berry pink.',          'sw' => ['#fff1f4', '#d61f72', '#3a1424']],
-    'mono'     => ['name' => 'Minimal',       'note' => 'Plain white and black, no colour.',    'sw' => ['#ffffff', '#16181d', '#9a9ca5']],
-    'aurora'   => ['name' => 'Aurora',        'note' => 'Purple to teal glow.',                 'sw' => ['#2a1458', '#7b5cff', '#22d3c5']],
+    'classic'   => ['name' => 'Classic Red',  'note' => 'White card with the UJJAINDIA red.',     'sw' => ['#ffffff', '#d7151f', '#16181d'], 'dark' => false, 'group' => 'Business'],
+    'midnight'  => ['name' => 'Midnight',     'note' => 'Black card with red light.',             'sw' => ['#0f1013', '#ff3b45', '#ffffff'], 'dark' => true,  'group' => 'Business'],
+    'gold'      => ['name' => 'Black Gold',   'note' => 'Luxury black with gold foil.',           'sw' => ['#111111', '#d4a944', '#f6e7c1'], 'dark' => true,  'group' => 'Business'],
+    'ocean'     => ['name' => 'Ocean Blue',   'note' => 'Deep navy and sky blue.',                'sw' => ['#0c1f3f', '#2f8cff', '#e8f2ff'], 'dark' => true,  'group' => 'Business'],
+    'emerald'   => ['name' => 'Emerald',      'note' => 'Forest green and mint.',                 'sw' => ['#0d3b2e', '#21b77a', '#e6f7ef'], 'dark' => true,  'group' => 'Business'],
+    'rose'      => ['name' => 'Rose',         'note' => 'Soft blush with berry pink.',            'sw' => ['#fff1f4', '#d61f72', '#3a1424'], 'dark' => false, 'group' => 'Business'],
+    'mono'      => ['name' => 'Minimal',      'note' => 'Plain white and black, no colour.',      'sw' => ['#ffffff', '#16181d', '#9a9ca5'], 'dark' => false, 'group' => 'Business'],
+    'aurora'    => ['name' => 'Aurora',       'note' => 'Purple to teal glow.',                   'sw' => ['#2a1458', '#7b5cff', '#22d3c5'], 'dark' => true,  'group' => 'Business'],
+    'circuit'   => ['name' => 'Circuit Board', 'note' => 'Green PCB with glowing copper traces.', 'sw' => ['#06281f', '#2bd18b', '#d9a35b'], 'dark' => true,  'group' => 'Technology'],
+    'neon'      => ['name' => 'Neon Cyber',   'note' => 'Pink and cyan neon on deep night.',      'sw' => ['#0a0618', '#ff2ea6', '#22e6ff'], 'dark' => true,  'group' => 'Technology'],
+    'glass'     => ['name' => 'Frosted Glass', 'note' => 'See-through glass over a colour glow.', 'sw' => ['#1b2a6b', '#8ab4ff', '#ffffff'], 'dark' => true,  'group' => 'Technology'],
+    'matrix'    => ['name' => 'Code Rain',    'note' => 'Black screen with falling green code.',  'sw' => ['#020403', '#00e676', '#b9ffd6'], 'dark' => true,  'group' => 'Technology'],
+    'hologram'  => ['name' => 'Hologram',     'note' => 'Silver with a rainbow hologram shine.',  'sw' => ['#eef1f7', '#8a7dff', '#29c6d8'], 'dark' => false, 'group' => 'Technology'],
+    'blueprint' => ['name' => 'Blueprint',    'note' => 'Engineering blue with a white grid.',    'sw' => ['#0b3d91', '#ffffff', '#7fb2ff'], 'dark' => true,  'group' => 'Technology'],
+    'carbon'    => ['name' => 'Carbon Fibre', 'note' => 'Woven carbon texture with a red edge.',  'sw' => ['#151617', '#ff3640', '#5b5e63'], 'dark' => true,  'group' => 'Technology'],
+    'terminal'  => ['name' => 'Developer Terminal', 'note' => 'Code editor window with a prompt.', 'sw' => ['#0d1117', '#3fb950', '#c9d1d9'], 'dark' => true, 'group' => 'Technology'],
 ];
+function card_theme(string $k): string { return isset(CARD_THEMES[$k]) ? $k : 'classic'; }
+function card_dark(string $k): bool { return !empty(CARD_THEMES[card_theme($k)]['dark']); }
 
 /* Social profiles a card can link to: key => [label, allowed host suffixes]. */
 const CARD_SOCIAL = [
@@ -76,13 +86,17 @@ function site_base(): string {
     $host = preg_replace('/[^a-z0-9.:\-]/i', '', $_SERVER['HTTP_HOST'] ?? 'localhost');
     return ($https ? 'https://' : 'http://') . $host;
 }
-/** When the admin and site run on another address than site_url (testing), use the address in use. */
+/**
+ * Public address of a card. Uses site_url from config.php so QR codes always point at the live domain,
+ * except when the site is opened on a local or IP address for testing.
+ */
 function card_url(string $slug): string {
-    $host = $_SERVER['HTTP_HOST'] ?? '';
+    $host = strtolower(preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? ''));
+    $local = $host === '' || $host === 'localhost' || str_ends_with($host, '.localhost') || str_ends_with($host, '.test') || filter_var($host, FILTER_VALIDATE_IP);
     $base = site_base();
-    if ($host && !str_contains($base, $host)) {
+    if ($local && $host !== '') {
         $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
-        $base = ($https ? 'https://' : 'http://') . preg_replace('/[^a-z0-9.:\-]/i', '', $host);
+        $base = ($https ? 'https://' : 'http://') . preg_replace('/[^a-z0-9.:\-\[\]]/i', '', $_SERVER['HTTP_HOST']);
     }
     return $base . '/card/' . rawurlencode($slug) . '/';
 }
@@ -100,14 +114,15 @@ function initials(string $name): string {
  */
 function card_markup(array $c, string $qrUrl, bool $preview = false): string {
     $photo = media_url($c['photo_id'] ?? null);
-    $theme = isset(CARD_THEMES[$c['theme'] ?? '']) ? $c['theme'] : 'classic';
+    $theme = card_theme((string)($c['theme'] ?? ''));
     $p = $preview ? ' data-preview' : '';
     ob_start(); ?>
-<div class="vc ct-<?= e($theme) ?>"<?= $p ?> data-vc>
+<div class="vc ct-<?= e($theme) ?><?= card_dark($theme) ? ' vc--dark' : '' ?>"<?= $p ?> data-vc>
   <div class="vc__inner">
     <div class="vc__face vc__front">
       <span class="vc__shine" aria-hidden="true"></span>
       <span class="vc__deco" aria-hidden="true"></span>
+      <span class="vc__fx" aria-hidden="true"></span>
       <div class="vc__top">
         <span class="vc__logo"><img src="/brand/logo.png" alt="" class="vc__logo--light"><img src="/brand/logo-light.png" alt="" class="vc__logo--dark"></span>
         <span class="vc__chip" aria-hidden="true"></span>

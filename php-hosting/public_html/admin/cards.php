@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $rows = q('SELECT * FROM cards ORDER BY published DESC, name')->fetchAll();
 $totals = ['views' => array_sum(array_column($rows, 'views')), 'saves' => array_sum(array_column($rows, 'saves'))];
-head('Visiting cards', 'cards', true, ['/card/assets/card.css?v=1']); ?>
+head('Visiting cards', 'cards', true, ['/card/assets/card.css?v=2']); ?>
 <div class="page-head"><div><h1>Digital visiting cards</h1><p class="hint">Each person gets a card page with a QR code, a Save contact button and WhatsApp.</p></div><a class="btn" href="/admin/card-edit.php"><?= icon('plus', 16) ?> New card</a></div>
 <?php if (!$rows): ?>
 <div class="card empty"><p>No cards yet. Create a card for each team member, then share its link or print its QR code on paper cards.</p><a class="btn" href="/admin/card-edit.php">Create the first card</a></div>
@@ -48,4 +48,4 @@ head('Visiting cards', 'cards', true, ['/card/assets/card.css?v=1']); ?>
 <?php endforeach ?>
 </ul>
 <?php endif;
-foot(['/card/assets/qrcode.js', '/card/assets/card.js?v=1', '/admin/assets/cards.js?v=1']);
+foot(['/card/assets/qrcode.js', '/card/assets/card.js?v=1', '/admin/assets/cards.js?v=2']);
